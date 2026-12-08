@@ -1,9 +1,9 @@
 -- Perfiles de personas: uno por cuenta de Supabase Auth.
-create extension if not exists citext;
+create extension if not exists citext with schema extensions;
 
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
-  username citext unique check (username ~ '^[a-z0-9_]{3,30}$'),
+  username extensions.citext unique check (username ~ '^[a-z0-9_]{3,30}$'),
   full_name text check (char_length(full_name) <= 120),
   headline text check (char_length(headline) <= 160),
   bio text check (char_length(bio) <= 2000),
@@ -43,6 +43,8 @@ $$;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
 -- Mantiene updated_at al día.
 create function public.touch_updated_at()
