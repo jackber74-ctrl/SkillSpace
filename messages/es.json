@@ -1,0 +1,19 @@
+{
+  "Metadata": {
+    "title": "SkillSpace",
+    "description": "La red para validar, consolidar, calificar y compartir habilidades reales."
+  },
+  "Home": {
+    "tagline": "Tus habilidades, demostradas.",
+    "lead": "Tu hoja de vida dice lo que afirmas. SkillSpace muestra lo que has demostrado: evidencias, avales de personas que trabajaron contigo, pruebas prácticas y proyectos reales.",
+    "cta": "Crear mi perfil",
+    "soon": "Muy pronto",
+    "people": "Para personas",
+    "peopleText": "Un perfil de habilidades con evidencia que crece con cada proyecto y se comparte con un enlace.",
+    "companies": "Para empresas",
+    "companiesText": "Encuentra talento por habilidad verificada y nivel, no por palabras clave.",
+    "projects": "Para proyectos",
+    "projectsText": "Arma equipo para un reto concreto y certifica lo que aportó cada persona.",
+    "switch": "English"
+  }
+}

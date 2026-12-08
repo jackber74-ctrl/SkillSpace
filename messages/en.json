@@ -1,0 +1,19 @@
+{
+  "Metadata": {
+    "title": "SkillSpace",
+    "description": "The network to validate, consolidate, rate and share real skills."
+  },
+  "Home": {
+    "tagline": "Your skills, proven.",
+    "lead": "Your résumé says what you claim. SkillSpace shows what you have proven: evidence, endorsements from people who worked with you, hands-on tests and real projects.",
+    "cta": "Create my profile",
+    "soon": "Coming soon",
+    "people": "For people",
+    "peopleText": "A skills profile backed by evidence that grows with every project and is shared with one link.",
+    "companies": "For companies",
+    "companiesText": "Find talent by verified skill and level, not by keywords.",
+    "projects": "For projects",
+    "projectsText": "Build a team for a specific challenge and certify what each person contributed.",
+    "switch": "Español"
+  }
+}
