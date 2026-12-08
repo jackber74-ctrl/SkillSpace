@@ -12,6 +12,8 @@ export async function signInWithEmail(
 ): Promise<FormState> {
   const email = String(formData.get("email") ?? "").trim();
   const locale = String(formData.get("locale") ?? "es");
+  const next = String(formData.get("next") ?? "");
+  const safeNext = /^\/[a-z0-9/_-]*$/i.test(next) ? next : "";
   if (!email.includes("@")) return { ok: false, message: "invalidEmail" };
 
   const h = await headers();
@@ -21,7 +23,9 @@ export async function signInWithEmail(
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: `${origin}/${locale}/auth/confirm` },
+    options: {
+      emailRedirectTo: `${origin}/${locale}/auth/confirm${safeNext ? `?next=${encodeURIComponent(safeNext)}` : ""}`,
+    },
   });
 
   if (error) return { ok: false, message: "sendError" };
