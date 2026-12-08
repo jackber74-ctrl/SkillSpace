@@ -22,6 +22,8 @@ export async function GET(
       .error;
   }
 
-  const target = ok ? `/${locale}/perfil` : `/${locale}/login?error=1`;
+  const next = url.searchParams.get("next") ?? "";
+  const safeNext = /^\/[a-z0-9/_-]*$/i.test(next) ? next : "/perfil";
+  const target = ok ? `/${locale}${safeNext}` : `/${locale}/login?error=1`;
   return NextResponse.redirect(new URL(target, url.origin));
 }

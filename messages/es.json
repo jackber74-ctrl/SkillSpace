@@ -43,6 +43,141 @@
     "notSignedIn": "Tu sesión expiró. Vuelve a entrar.",
     "signOut": "Cerrar sesión",
     "viewPublic": "Ver mi perfil público",
-    "skillsSoon": "Las habilidades con evidencia y avales llegan en la próxima entrega."
+    "noSkills": "Todavía no ha agregado habilidades.",
+    "manageSkills": "Administrar mis habilidades, evidencias y avales"
+  },
+  "Nav": {
+    "search": "Buscar talento",
+    "mySkills": "Mis habilidades",
+    "profile": "Mi perfil"
+  },
+  "Skills": {
+    "title": "Mis habilidades",
+    "lead": "Agrega tus habilidades, sube evidencias y pide avales a quienes han trabajado contigo. Cada respaldo sube tu índice de confianza.",
+    "addTitle": "Agregar una habilidad",
+    "searchPlaceholder": "Busca una habilidad: Python, cocina, liderazgo…",
+    "yourLevel": "Tu nivel",
+    "noResults": "No la encontramos. Puedes proponerla abajo.",
+    "pending": "en revisión",
+    "proposeToggle": "¿No está en el catálogo? Propón una habilidad nueva",
+    "nameEs": "Nombre en español",
+    "nameEn": "Nombre en inglés (opcional)",
+    "area": "Área",
+    "proposeSubmit": "Proponer y agregar",
+    "levelShort": "Nivel {level}",
+    "declaredLevel": "declarado",
+    "levels": {
+      "1": "Inicial",
+      "2": "Básico",
+      "3": "Competente",
+      "4": "Avanzado",
+      "5": "Experto"
+    },
+    "levelHelp": {
+      "1": "conoce los fundamentos, necesita guía",
+      "2": "resuelve tareas simples por su cuenta",
+      "3": "trabaja de forma autónoma en casos normales",
+      "4": "resuelve casos complejos y guía a otros",
+      "5": "referente en la habilidad"
+    },
+    "state": {
+      "declared": "Declarada",
+      "withEvidence": "Con evidencia",
+      "endorsed": "Avalada",
+      "validated": "Validada"
+    },
+    "confidence": "Confianza {value}/100",
+    "confidenceHelp": "Suma evidencias (5 c/u, máx. 3), avales (10 c/u, más si quien avala domina la habilidad) y pruebas.",
+    "remove": "Quitar",
+    "removeConfirm": "¿Quitar esta habilidad con sus evidencias y avales?",
+    "askEndorsement": "Pide avales: comparte este enlace con quien te ha visto aplicar esta habilidad",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "endorsementsCount": "{count, plural, =0 {Aún sin avales} =1 {1 aval} other {# avales}}",
+    "evidenceTitle": "Evidencias",
+    "evidenceName": "Nombre de la evidencia",
+    "addEvidence": "Agregar",
+    "evidenceHint": "Portafolio, repositorio, video, certificado o publicación. Debe ser un enlace público.",
+    "takeTest": "Presentar una prueba práctica con IA →",
+    "mapTitle": "Mapa de habilidades",
+    "msg": {
+      "notSignedIn": "Tu sesión expiró. Vuelve a entrar.",
+      "invalid": "Revisa los datos.",
+      "alreadyAdded": "Ya tienes esa habilidad.",
+      "error": "Algo falló. Intenta de nuevo.",
+      "added": "Habilidad agregada.",
+      "proposed": "Propuesta enviada y agregada a tu perfil. La revisaremos pronto.",
+      "invalidUrl": "El enlace debe empezar por http:// o https://",
+      "evidenceAdded": "Evidencia agregada."
+    }
+  },
+  "Endorse": {
+    "title": "Avala a {name} en {skill}",
+    "lead": "Tu aval ayuda a que otras personas y empresas confíen en esta habilidad. Solo avala lo que has visto de primera mano.",
+    "signInToEndorse": "Entra para avalar",
+    "ownSkill": "Esta es tu propia habilidad. Comparte el enlace con otras personas para que te avalen.",
+    "level": "¿Qué nivel le has visto?",
+    "relationship": "¿Cómo trabajaron juntos?",
+    "comment": "Cuéntalo en una o dos frases (opcional)",
+    "honesty": "Tu nombre aparecerá junto al aval en su perfil público.",
+    "submit": "Enviar aval",
+    "thanks": "¡Gracias! Tu aval ya cuenta en su perfil.",
+    "cta": "Avalar",
+    "someone": "Alguien",
+    "rel": {
+      "colleague": "Colega",
+      "manager": "Fui su jefe o jefa",
+      "client": "Fui su cliente",
+      "teacher": "Fui su docente",
+      "collaborator": "Colaboramos en un proyecto",
+      "other": "Otra relación"
+    },
+    "err": {
+      "notSignedIn": "Tu sesión expiró. Vuelve a entrar.",
+      "invalid": "Elige el nivel y la relación.",
+      "alreadyEndorsed": "Ya avalaste esta habilidad.",
+      "limit": "Llegaste al límite de 20 avales por día.",
+      "cannotEndorse": "No puedes avalar esta habilidad."
+    }
+  },
+  "Search": {
+    "title": "Buscar talento",
+    "lead": "Encuentra personas por habilidad, ordenadas por qué tan respaldada está.",
+    "placeholder": "¿Qué habilidad buscas?",
+    "minConfidence": "Confianza mínima",
+    "any": "Cualquier confianza",
+    "atLeast": "Confianza ≥ {value}",
+    "submit": "Buscar",
+    "empty": "Aún no hay personas con esa habilidad."
+  },
+  "Admin": {
+    "title": "Administración",
+    "stats": "{people} personas · {skills} habilidades en perfiles · {endorsements} avales",
+    "pending": "Habilidades propuestas",
+    "none": "No hay propuestas pendientes.",
+    "approve": "Aprobar",
+    "reject": "Rechazar"
+  },
+  "Test": {
+    "title": "Prueba práctica: {skill}",
+    "lead": "La IA te plantea un caso real. Respóndelo por escrito como lo harías en el trabajo. La calificación suma hasta 25 puntos a tu índice de confianza. Máximo 3 pruebas por habilidad cada 30 días; tienes 3 horas para responder.",
+    "start": "Generar mi prueba",
+    "generating": "Preparando tu prueba…",
+    "answerPlaceholder": "Escribe tu respuesta aquí…",
+    "submit": "Enviar respuesta",
+    "grading": "Calificando…",
+    "results": "Resultados",
+    "score": "Puntaje {score}/100 · nivel {level}",
+    "back": "Mis habilidades",
+    "err": {
+      "disabled": "Las pruebas con IA todavía no están activadas.",
+      "notSignedIn": "Tu sesión expiró. Vuelve a entrar.",
+      "notFound": "No encontramos esa habilidad.",
+      "aiError": "La IA no pudo completar la solicitud. Intenta de nuevo en un momento.",
+      "limit": "Ya presentaste 3 pruebas de esta habilidad en los últimos 30 días.",
+      "error": "Algo falló. Intenta de nuevo.",
+      "tooShort": "Tu respuesta es muy corta.",
+      "notOpen": "Esta prueba ya no está abierta. Genera una nueva."
+    }
   }
 }

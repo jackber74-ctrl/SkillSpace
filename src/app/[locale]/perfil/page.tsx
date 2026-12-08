@@ -43,6 +43,9 @@ async function ProfileEditor({ locale }: { locale: string }) {
           <button type="submit" className="hover:underline">{t("signOut")}</button>
         </form>
       </div>
+      <Link href="/perfil/habilidades" className="rounded-lg border border-zinc-200 p-4 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">
+        {t("manageSkills")} →
+      </Link>
       {profile.username && (
         <Link href={`/u/${profile.username}`} className="text-sm underline">
           {t("viewPublic")}

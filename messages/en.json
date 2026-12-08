@@ -43,6 +43,141 @@
     "notSignedIn": "Your session expired. Sign in again.",
     "signOut": "Sign out",
     "viewPublic": "View my public profile",
-    "skillsSoon": "Skills with evidence and endorsements arrive in the next release."
+    "noSkills": "No skills added yet.",
+    "manageSkills": "Manage my skills, evidence and endorsements"
+  },
+  "Nav": {
+    "search": "Find talent",
+    "mySkills": "My skills",
+    "profile": "My profile"
+  },
+  "Skills": {
+    "title": "My skills",
+    "lead": "Add your skills, upload evidence and ask the people you have worked with to endorse you. Every backing raises your confidence score.",
+    "addTitle": "Add a skill",
+    "searchPlaceholder": "Search a skill: Python, cooking, leadership…",
+    "yourLevel": "Your level",
+    "noResults": "Not found. You can propose it below.",
+    "pending": "under review",
+    "proposeToggle": "Not in the catalog? Propose a new skill",
+    "nameEs": "Name in Spanish",
+    "nameEn": "Name in English (optional)",
+    "area": "Area",
+    "proposeSubmit": "Propose and add",
+    "levelShort": "Level {level}",
+    "declaredLevel": "self-declared",
+    "levels": {
+      "1": "Beginner",
+      "2": "Basic",
+      "3": "Competent",
+      "4": "Advanced",
+      "5": "Expert"
+    },
+    "levelHelp": {
+      "1": "knows the basics, needs guidance",
+      "2": "handles simple tasks alone",
+      "3": "works independently on normal cases",
+      "4": "solves complex cases and guides others",
+      "5": "a reference in the skill"
+    },
+    "state": {
+      "declared": "Self-declared",
+      "withEvidence": "With evidence",
+      "endorsed": "Endorsed",
+      "validated": "Validated"
+    },
+    "confidence": "Confidence {value}/100",
+    "confidenceHelp": "Adds up evidence (5 each, max 3), endorsements (10 each, more if the endorser masters the skill) and tests.",
+    "remove": "Remove",
+    "removeConfirm": "Remove this skill with its evidence and endorsements?",
+    "askEndorsement": "Ask for endorsements: share this link with people who have seen you use this skill",
+    "copy": "Copy",
+    "copied": "Copied",
+    "endorsementsCount": "{count, plural, =0 {No endorsements yet} =1 {1 endorsement} other {# endorsements}}",
+    "evidenceTitle": "Evidence",
+    "evidenceName": "Evidence name",
+    "addEvidence": "Add",
+    "evidenceHint": "Portfolio, repository, video, certificate or publication. It must be a public link.",
+    "takeTest": "Take a hands-on AI-graded test →",
+    "mapTitle": "Skill map",
+    "msg": {
+      "notSignedIn": "Your session expired. Sign in again.",
+      "invalid": "Check the details.",
+      "alreadyAdded": "You already have that skill.",
+      "error": "Something went wrong. Try again.",
+      "added": "Skill added.",
+      "proposed": "Proposal sent and added to your profile. We will review it soon.",
+      "invalidUrl": "The link must start with http:// or https://",
+      "evidenceAdded": "Evidence added."
+    }
+  },
+  "Endorse": {
+    "title": "Endorse {name} for {skill}",
+    "lead": "Your endorsement helps people and companies trust this skill. Only endorse what you have seen first-hand.",
+    "signInToEndorse": "Sign in to endorse",
+    "ownSkill": "This is your own skill. Share the link with others so they can endorse you.",
+    "level": "What level have you seen?",
+    "relationship": "How did you work together?",
+    "comment": "Tell it in a sentence or two (optional)",
+    "honesty": "Your name will appear next to the endorsement on their public profile.",
+    "submit": "Send endorsement",
+    "thanks": "Thank you! Your endorsement now counts on their profile.",
+    "cta": "Endorse",
+    "someone": "Someone",
+    "rel": {
+      "colleague": "Colleague",
+      "manager": "I was their manager",
+      "client": "I was their client",
+      "teacher": "I was their teacher",
+      "collaborator": "We worked on a project together",
+      "other": "Other relationship"
+    },
+    "err": {
+      "notSignedIn": "Your session expired. Sign in again.",
+      "invalid": "Choose the level and the relationship.",
+      "alreadyEndorsed": "You already endorsed this skill.",
+      "limit": "You reached the limit of 20 endorsements per day.",
+      "cannotEndorse": "You cannot endorse this skill."
+    }
+  },
+  "Search": {
+    "title": "Find talent",
+    "lead": "Find people by skill, ranked by how well-backed it is.",
+    "placeholder": "Which skill are you looking for?",
+    "minConfidence": "Minimum confidence",
+    "any": "Any confidence",
+    "atLeast": "Confidence ≥ {value}",
+    "submit": "Search",
+    "empty": "No people with that skill yet."
+  },
+  "Admin": {
+    "title": "Administration",
+    "stats": "{people} people · {skills} skills on profiles · {endorsements} endorsements",
+    "pending": "Proposed skills",
+    "none": "No pending proposals.",
+    "approve": "Approve",
+    "reject": "Reject"
+  },
+  "Test": {
+    "title": "Hands-on test: {skill}",
+    "lead": "The AI gives you a real-world case. Answer it in writing as you would at work. The grade adds up to 25 points to your confidence score. Up to 3 tests per skill every 30 days; you have 3 hours to answer.",
+    "start": "Generate my test",
+    "generating": "Preparing your test…",
+    "answerPlaceholder": "Write your answer here…",
+    "submit": "Submit answer",
+    "grading": "Grading…",
+    "results": "Results",
+    "score": "Score {score}/100 · level {level}",
+    "back": "My skills",
+    "err": {
+      "disabled": "AI tests are not enabled yet.",
+      "notSignedIn": "Your session expired. Sign in again.",
+      "notFound": "We could not find that skill.",
+      "aiError": "The AI could not complete the request. Try again in a moment.",
+      "limit": "You already took 3 tests for this skill in the last 30 days.",
+      "error": "Something went wrong. Try again.",
+      "tooShort": "Your answer is too short.",
+      "notOpen": "This test is no longer open. Generate a new one."
+    }
   }
 }

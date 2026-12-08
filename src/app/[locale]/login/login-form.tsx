@@ -2,12 +2,14 @@
 
 import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { signInWithEmail } from "../actions";
 
 export function LoginForm() {
   const t = useTranslations("Auth");
   const locale = useLocale();
   const [state, action, pending] = useActionState(signInWithEmail, null);
+  const next = useSearchParams().get("next") ?? "";
 
   if (state?.ok) {
     return <p className="rounded-lg bg-green-50 p-4 text-green-900 dark:bg-green-950 dark:text-green-100">{t(state.message)}</p>;
@@ -16,6 +18,7 @@ export function LoginForm() {
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="next" value={next} />
       <label className="flex flex-col gap-1 text-sm">
         {t("email")}
         <input
