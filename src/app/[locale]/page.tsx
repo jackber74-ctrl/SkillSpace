@@ -34,12 +34,12 @@ export default function Home({ params }: PageProps<"/[locale]">) {
         <p className="max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
           {t("lead")}
         </p>
-        <button
-          disabled
-          className="rounded-full bg-zinc-900 px-6 py-3 text-white opacity-80 dark:bg-white dark:text-zinc-900"
+        <Link
+          href="/login"
+          className="rounded-full bg-zinc-900 px-6 py-3 text-white dark:bg-white dark:text-zinc-900"
         >
-          {t("cta")} · {t("soon")}
-        </button>
+          {t("cta")}
+        </Link>
       </section>
 
       <section className="grid gap-6 sm:grid-cols-3">

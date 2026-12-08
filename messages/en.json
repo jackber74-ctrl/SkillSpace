@@ -15,5 +15,34 @@
     "projects": "For projects",
     "projectsText": "Build a team for a specific challenge and certify what each person contributed.",
     "switch": "Español"
+  },
+  "Auth": {
+    "title": "Sign in to SkillSpace",
+    "lead": "Enter your email and we will send you a sign-in link. No password needed.",
+    "email": "Email",
+    "sendLink": "Send me the link",
+    "sending": "Sending…",
+    "checkEmail": "Done. Check your email and open the link to sign in.",
+    "invalidEmail": "Enter a valid email.",
+    "sendError": "We could not send the link. Try again in a moment."
+  },
+  "Profile": {
+    "title": "My profile",
+    "username": "Username",
+    "usernameHint": "3 to 30 characters: lowercase letters, numbers or underscore. It will be your public link.",
+    "full_name": "Full name",
+    "headline": "Headline",
+    "location": "Location",
+    "bio": "About me",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Profile saved.",
+    "saveError": "We could not save. Try again.",
+    "usernameTaken": "That username is already taken.",
+    "invalidUsername": "That username is not valid.",
+    "notSignedIn": "Your session expired. Sign in again.",
+    "signOut": "Sign out",
+    "viewPublic": "View my public profile",
+    "skillsSoon": "Skills with evidence and endorsements arrive in the next release."
   }
 }
