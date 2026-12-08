@@ -15,5 +15,34 @@
     "projects": "Para proyectos",
     "projectsText": "Arma equipo para un reto concreto y certifica lo que aportó cada persona.",
     "switch": "English"
+  },
+  "Auth": {
+    "title": "Entra a SkillSpace",
+    "lead": "Escribe tu correo y te enviamos un enlace para entrar. No necesitas contraseña.",
+    "email": "Correo electrónico",
+    "sendLink": "Enviarme el enlace",
+    "sending": "Enviando…",
+    "checkEmail": "Listo. Revisa tu correo y abre el enlace para entrar.",
+    "invalidEmail": "Escribe un correo válido.",
+    "sendError": "No pudimos enviar el enlace. Intenta de nuevo en un momento."
+  },
+  "Profile": {
+    "title": "Mi perfil",
+    "username": "Nombre de usuario",
+    "usernameHint": "Entre 3 y 30 caracteres: letras minúsculas, números o guion bajo. Será tu enlace público.",
+    "full_name": "Nombre completo",
+    "headline": "Titular",
+    "location": "Ubicación",
+    "bio": "Sobre mí",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Perfil guardado.",
+    "saveError": "No pudimos guardar. Intenta de nuevo.",
+    "usernameTaken": "Ese nombre de usuario ya está en uso.",
+    "invalidUsername": "El nombre de usuario no es válido.",
+    "notSignedIn": "Tu sesión expiró. Vuelve a entrar.",
+    "signOut": "Cerrar sesión",
+    "viewPublic": "Ver mi perfil público",
+    "skillsSoon": "Las habilidades con evidencia y avales llegan en la próxima entrega."
   }
 }
