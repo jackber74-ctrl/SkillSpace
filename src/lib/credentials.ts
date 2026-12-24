@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createPrivateKey, createPublicKey, generateKeyPairSync, sign } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import { siteUrl } from "./site";
@@ -24,7 +25,7 @@ export type CredentialRow = {
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-export async function getCredential(publicId: string): Promise<CredentialRow | null> {
+export const getCredential = cache(async (publicId: string): Promise<CredentialRow | null> => {
   if (!UUID.test(publicId)) return null;
   const supabase = await createClient();
   const { data } = await supabase
@@ -35,7 +36,7 @@ export async function getCredential(publicId: string): Promise<CredentialRow | n
     .eq("public_id", publicId)
     .maybeSingle();
   return data as unknown as CredentialRow | null;
-}
+});
 
 export const issuerId = `${siteUrl}/api/issuer`;
 const keyId = `${siteUrl}/api/issuer/key`;

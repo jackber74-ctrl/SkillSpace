@@ -31,6 +31,7 @@ type Row = {
   status: string;
   organizations: { name: string; verified: boolean } | null;
   project_skills: { skills: Skill }[];
+  project_members?: { status: string }[];
 };
 
 const SELECT = "id, title, status, organizations(name, verified), project_skills(skills(id, slug, name_es, name_en))";
@@ -41,7 +42,7 @@ async function ProjectLists({ locale }: { locale: string }) {
 
   const [open, owned, joined] = await Promise.all([
     supabase.from("projects").select(SELECT).eq("status", "open").order("created_at", { ascending: false }).limit(50),
-    user ? supabase.from("projects").select(SELECT).eq("owner_id", user.id).order("created_at", { ascending: false }).limit(50) : null,
+    user ? supabase.from("projects").select(`${SELECT}, project_members(status)`).eq("owner_id", user.id).order("created_at", { ascending: false }).limit(50) : null,
     user ? supabase.from("project_members").select(`projects(${SELECT})`).eq("user_id", user.id).order("created_at", { ascending: false }).limit(50) : null,
   ]);
 
@@ -59,6 +60,8 @@ async function ProjectLists({ locale }: { locale: string }) {
   );
 }
 
+const toReview = (p: Row) => p.project_members?.filter((m) => m.status === "applied").length ?? 0;
+
 function ProjectList({ title, rows, locale, empty }: { title: string; rows: Row[]; locale: string; empty?: string }) {
   const t = useTranslations("Projects");
   return (
@@ -73,6 +76,7 @@ function ProjectList({ title, rows, locale, empty }: { title: string; rows: Row[
               {t(`status.${p.status}`)}
               {p.organizations && ` · ${p.organizations.name}${p.organizations.verified ? " ✓" : ""}`}
             </p>
+            {toReview(p) > 0 && <p className="text-sm font-medium text-amber-700 dark:text-amber-400">{t("toReview", { count: toReview(p) })}</p>}
             <p className="mt-2 text-sm">{p.project_skills.map((s) => skillName(s.skills, locale)).join(" · ")}</p>
           </li>
         ))}

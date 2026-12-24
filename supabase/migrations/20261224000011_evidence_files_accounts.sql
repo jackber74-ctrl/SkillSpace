@@ -214,3 +214,14 @@ end;
 $$;
 revoke execute on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- Los avales y certificaciones pierden peso con el tiempo: se recalcula todo cada domingo.
+do $$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then
+    create extension if not exists pg_cron;
+    perform cron.schedule('recompute-confidence', '0 6 * * 0',
+      'select public.recompute_user_skill(id) from public.user_skills');
+  end if;
+end;
+$$;

@@ -1,8 +1,8 @@
 import { Suspense, use } from "react";
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { USER_SKILL_SELECT, type UserSkill } from "@/lib/skills";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { aiEnabled } from "@/lib/ai";
@@ -34,16 +34,38 @@ async function MySkills({ locale }: { locale: string }) {
   const h = await headers();
   const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
 
-  const [{ data: skills }, { data: areas }] = await Promise.all([
+  const [{ data: skills }, { data: areas }, { data: profile }, { count: applications }] = await Promise.all([
     supabase.from("user_skills").select(USER_SKILL_SELECT).eq("user_id", user!.id).order("confidence", { ascending: false }),
     supabase.from("skill_areas").select("id, name_es, name_en").order("id"),
+    supabase.from("profiles").select("username").eq("id", user!.id).single(),
+    supabase.from("project_members").select("id", { count: "exact", head: true }).eq("user_id", user!.id),
   ]);
 
   const list = (skills ?? []) as unknown as UserSkill[];
   const testsEnabled = aiEnabled();
+  const t = await getTranslations({ locale, namespace: "Skills" });
+  const steps = [
+    { key: "username", done: Boolean(profile?.username), href: "/perfil" },
+    { key: "skill", done: list.length > 0 },
+    { key: "evidence", done: list.some((s) => (s.evidences?.length ?? 0) > 0) },
+    { key: "endorsement", done: list.some((s) => (s.endorsements?.length ?? 0) > 0) },
+    { key: "project", done: (applications ?? 0) > 0, href: "/proyectos" },
+  ];
 
   return (
     <>
+      {steps.some((s) => !s.done) && (
+        <section className="rounded-xl bg-emerald-50 p-5 text-sm dark:bg-emerald-950/40">
+          <h2 className="mb-2 font-semibold">{t("stepsTitle", { done: steps.filter((s) => s.done).length, total: steps.length })}</h2>
+          <ul className="flex flex-col gap-1">
+            {steps.map((s) => (
+              <li key={s.key} className={s.done ? "text-zinc-500 line-through" : ""}>
+                {s.done ? "✓" : "○"} {s.href && !s.done ? <Link href={s.href} className="underline">{t(`steps.${s.key}`)}</Link> : t(`steps.${s.key}`)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <AddSkill areas={(areas ?? []).map((a) => ({ id: a.id, name: locale === "es" ? a.name_es : a.name_en }))} />
       <ul className="flex flex-col gap-4">
         {list.map((us) => (

@@ -1,7 +1,9 @@
 {
   "Metadata": {
     "title": "SkillSpace",
-    "description": "The network to validate, consolidate, rate and share real skills."
+    "description": "The network to validate, consolidate, rate and share real skills.",
+    "profileDescription": "{name}'s skills, backed by evidence, endorsements, tests and real projects.",
+    "credentialDescription": "{name} demonstrated level {level} in a real project."
   },
   "Home": {
     "tagline": "Your skills, proven.",
@@ -14,7 +16,27 @@
     "companiesText": "Find talent by verified skill and level, not by keywords.",
     "projects": "For projects",
     "projectsText": "Build a team for a specific challenge and certify what each person contributed.",
-    "switch": "Español"
+    "switch": "Español",
+    "howTitle": "How it works",
+    "how": {
+      "declare": "Declare",
+      "declareText": "Add what you can do, from coding to welding.",
+      "back": "Back it up",
+      "backText": "Upload photos, videos or links, ask for endorsements and take tests.",
+      "project": "Demonstrate",
+      "projectText": "Contribute to a real project and get certified by its publisher.",
+      "share": "Share",
+      "shareText": "Take your verifiable credential to LinkedIn or anywhere."
+    },
+    "scoreTitle": "Confidence is earned",
+    "scoreLead": "Each skill has an index from 0 to 100. What is harder to fake weighs more, and what other people confirm loses weight over the years.",
+    "score": {
+      "project": "Project certified by a verified organization",
+      "test": "Hands-on test with a follow-up question",
+      "endorsement": "Endorsement from someone who saw you work",
+      "evidence": "Evidence: photo, video, repository or document"
+    },
+    "points": "up to {points}"
   },
   "Auth": {
     "title": "Sign in to SkillSpace",
@@ -24,7 +46,8 @@
     "sending": "Sending…",
     "checkEmail": "Done. Check your email and open the link to sign in.",
     "invalidEmail": "Enter a valid email.",
-    "sendError": "We could not send the link. Try again in a moment."
+    "sendError": "We could not send the link. Try again in a moment.",
+    "consent": "By signing in you accept how we handle your data, explained in <link>Privacy and data</link>."
   },
   "Profile": {
     "title": "My profile",
@@ -45,13 +68,16 @@
     "viewPublic": "View my public profile",
     "noSkills": "No skills added yet.",
     "manageSkills": "Manage my skills, evidence and endorsements",
-    "manageOrganizations": "My organizations"
+    "manageOrganizations": "My organizations",
+    "githubConfirmed": "confirmed account",
+    "authorConfirmed": "authorship confirmed"
   },
   "Nav": {
     "search": "Find talent",
     "mySkills": "My skills",
     "profile": "My profile",
-    "projects": "Projects"
+    "projects": "Projects",
+    "privacy": "Privacy and data"
   },
   "Skills": {
     "title": "My skills",
@@ -90,7 +116,7 @@
       "demonstrated": "Demonstrated"
     },
     "confidence": "Confidence {value}/100",
-    "confidenceHelp": "Adds up evidence (5 each, max 3), endorsements (10 each, more if the endorser masters the skill), tests (up to 25) and projects certified by a verified organization (35).",
+    "confidenceHelp": "Adds up evidence (5 each, or 8 with confirmed authorship, max 3), endorsements (10 each, more if the endorser masters the skill), tests (up to 25) and projects certified by a verified organization (35).",
     "remove": "Remove",
     "removeConfirm": "Remove this skill with its evidence and endorsements?",
     "askEndorsement": "Ask for endorsements: share this link with people who have seen you use this skill",
@@ -100,7 +126,7 @@
     "evidenceTitle": "Evidence",
     "evidenceName": "Evidence name",
     "addEvidence": "Add",
-    "evidenceHint": "Portfolio, repository, video, certificate or publication. It must be a public link.",
+    "evidenceHint": "Portfolio, repository, video, certificate or publication. The link must be public.",
     "takeTest": "Take a hands-on AI-graded test →",
     "mapTitle": "Skill map",
     "msg": {
@@ -111,7 +137,20 @@
       "added": "Skill added.",
       "proposed": "Proposal sent and added to your profile. We will review it soon.",
       "invalidUrl": "The link must start with http:// or https://",
-      "evidenceAdded": "Evidence added."
+      "evidenceAdded": "Evidence added.",
+      "invalidFile": "Use a photo (JPG, PNG or WebP), a PDF or a video (MP4, WebM or MOV) up to 20 MB.",
+      "uploadFailed": "We could not upload the file. You can have up to 30; remove one or try again."
+    },
+    "uploadFile": "Or upload a file",
+    "uploading": "Uploading…",
+    "fileHint": "Photo, PDF or video up to 20 MB. It will be public: do not upload identity documents or other people's data.",
+    "stepsTitle": "First steps: {done} of {total}",
+    "steps": {
+      "username": "Choose your username to get a public profile",
+      "skill": "Add your first skill",
+      "evidence": "Back it up with evidence",
+      "endorsement": "Ask someone who saw you work for an endorsement",
+      "project": "Apply to a project"
     }
   },
   "Endorse": {
@@ -166,11 +205,14 @@
     "organizationsHelp": "Verify only after confirming that whoever registered it represents it. What a verified organization certifies adds 35 points.",
     "noOrganizations": "No organizations yet.",
     "verify": "Verify",
-    "unverify": "Remove verification"
+    "unverify": "Remove verification",
+    "reports": "Reports to review",
+    "noReports": "No pending reports.",
+    "resolve": "Mark as resolved"
   },
   "Test": {
     "title": "Hands-on test: {skill}",
-    "lead": "The AI gives you a real-world case. Answer it in writing as you would at work. The grade adds up to 25 points to your confidence score. Up to 3 tests per skill every 30 days; you have 3 hours to answer.",
+    "lead": "AI gives you a real case and grades your answer. Write it as you would at work. Then it asks one question about what you answered, with 5 minutes to reply. The grade adds up to 25 points to your confidence index. Up to 3 tests per skill every 30 days; you have 3 hours for the case.",
     "start": "Generate my test",
     "generating": "Preparing your test…",
     "answerPlaceholder": "Write your answer here…",
@@ -188,7 +230,13 @@
       "error": "Something went wrong. Try again.",
       "tooShort": "Your answer is too short.",
       "notOpen": "This test is no longer open. Generate a new one."
-    }
+    },
+    "reading": "Reading your answer…",
+    "followupTitle": "One question about your answer",
+    "followupLead": "Reply in your own words, in a few sentences. An empty explanation, or one that does not match your answer, limits the score.",
+    "timeLeft": "{time} left",
+    "timeUp": "Time is up. Submit to get your grade.",
+    "finish": "Submit and grade"
   },
   "Organizations": {
     "title": "My organizations",
@@ -289,6 +337,69 @@
       "already_applied": "You already applied to this project.",
       "already_certified": "You already certified that skill in this project.",
       "error": "Something went wrong. Please try again."
-    }
+    },
+    "toReview": "{count, plural, =1 {1 application to review} other {# applications to review}}"
+  },
+  "Report": {
+    "title": "Report this profile",
+    "placeholder": "What is wrong with this profile? (at least 10 characters)",
+    "submit": "Send report",
+    "sent": "Thank you. We will review the report.",
+    "short": "Write at least 10 characters.",
+    "duplicate": "You already reported this profile.",
+    "error": "Something went wrong. Please try again.",
+    "moderate": "Remove evidence",
+    "moderateConfirm": "Remove this evidence from the profile? This cannot be undone."
+  },
+  "Account": {
+    "githubConfirmed": "Account {handle} confirmed. Your repositories add 8 points instead of 5.",
+    "unlink": "Unlink",
+    "needUsername": "First choose and save your username.",
+    "githubHelp": "Confirm that your repositories are yours: paste this link in the bio or website of your GitHub profile, type your handle and check.",
+    "githubHandle": "GitHub handle",
+    "check": "Check",
+    "githubLinked": "Account confirmed.",
+    "invalidHandle": "That GitHub handle is not valid.",
+    "githubNotFound": "We could not find that user on GitHub.",
+    "githubError": "We could not reach GitHub. Try again in a few minutes.",
+    "githubNoLink": "We cannot see the link on that GitHub profile yet. Save it there and check again.",
+    "notSignedIn": "Your session expired. Sign in again.",
+    "saveError": "Something went wrong. Please try again.",
+    "dataTitle": "Your data",
+    "export": "Download my data",
+    "delete": "Delete my account",
+    "deleteHelp": "This deletes your profile, skills, evidence, files, tests and the endorsements you gave. Your credentials can no longer be verified. What you certified on behalf of an organization stays, without your name. This cannot be undone.",
+    "deleteConfirm": "Type DELETE to confirm",
+    "deleteSubmit": "Delete my account forever",
+    "confirmMismatch": "Type DELETE to confirm."
+  },
+  "Privacy": {
+    "title": "Privacy and data",
+    "lead": "Your data is used to show what you can do. We do not sell it.",
+    "collect": {
+      "title": "What we store",
+      "text": "Your email, what you write on your profile, your skills, evidence, files, endorsements, tests, applications, projects and certifications."
+    },
+    "public": {
+      "title": "What is public",
+      "text": "Anyone can see your profile, skills, evidence, files, endorsements, projects and certifications. Your email, tests and applications are private. Project publishers see the applications they receive."
+    },
+    "ai": {
+      "title": "Use of artificial intelligence",
+      "text": "Hands-on tests are created and graded by AI. They are one signal among several and must not be the only basis for hiring or rejecting someone."
+    },
+    "providers": {
+      "title": "Who we work with",
+      "text": "Supabase stores data and files, Vercel hosts the site and Anthropic processes test answers. If you confirm your GitHub, we look up your public profile there. These services may process data outside your country."
+    },
+    "rights": {
+      "title": "Your rights",
+      "text": "You can view, correct and download your data, and delete your account, from My profile."
+    },
+    "keep": {
+      "title": "How long",
+      "text": "We keep your data while you have an account. Deleting it removes your data, except what you certified on behalf of an organization, which stays without your name."
+    },
+    "contact": "Questions or complaints:"
   }
 }

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { EVIDENCE_BUCKET, uploadedFile } from "@/lib/evidence-files";
 import type { Skill } from "@/lib/skills";
 import type { FormState } from "./actions";
 
@@ -9,6 +10,13 @@ async function requireUser() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   return { supabase, user: data.user };
+}
+
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+
+async function removeFiles(supabase: Supabase, evidences: { url: string }[] | null) {
+  const paths = (evidences ?? []).flatMap((e) => uploadedFile(e.url)?.path ?? []);
+  if (paths.length) await supabase.storage.from(EVIDENCE_BUCKET).remove(paths);
 }
 
 function refresh() {
@@ -86,7 +94,9 @@ export async function updateLevel(userSkillId: number, level: number) {
 export async function removeSkill(userSkillId: number) {
   const { supabase, user } = await requireUser();
   if (!user) return;
-  await supabase.from("user_skills").delete().eq("id", userSkillId).eq("user_id", user.id);
+  const { data } = await supabase.from("evidences").select("url").eq("user_skill_id", userSkillId).eq("user_id", user.id);
+  const { error } = await supabase.from("user_skills").delete().eq("id", userSkillId).eq("user_id", user.id);
+  if (!error) await removeFiles(supabase, data);
   refresh();
 }
 
@@ -114,8 +124,18 @@ export async function addEvidence(
 export async function removeEvidence(evidenceId: number) {
   const { supabase, user } = await requireUser();
   if (!user) return;
-  await supabase.from("evidences").delete().eq("id", evidenceId).eq("user_id", user.id);
+  const { data } = await supabase.from("evidences").delete().eq("id", evidenceId).eq("user_id", user.id).select("url");
+  await removeFiles(supabase, data);
   refresh();
+}
+
+// Las reglas de la base de datos solo dejan borrar evidencias ajenas a un admin.
+export async function moderateEvidence(evidenceId: number) {
+  const { supabase, user } = await requireUser();
+  if (!user) return;
+  const { data } = await supabase.from("evidences").delete().eq("id", evidenceId).select("url");
+  await removeFiles(supabase, data);
+  revalidatePath("/[locale]/u/[username]", "page");
 }
 
 export async function endorse(

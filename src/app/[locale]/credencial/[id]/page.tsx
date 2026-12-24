@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -6,6 +7,18 @@ import { getCredential, signingEnabled } from "@/lib/credentials";
 import { siteUrl } from "@/lib/site";
 import { skillName } from "@/lib/skills";
 import { cardClass } from "@/lib/ui";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/credencial/[id]">): Promise<Metadata> {
+  const { locale, id } = await params;
+  const row = await getCredential(id);
+  if (!row) return {};
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const person = row.user_skills.profiles;
+  return {
+    title: `${skillName(row.user_skills.skills, locale)} · SkillSpace`,
+    description: t("credentialDescription", { name: person.full_name ?? `@${person.username}`, level: row.level }),
+  };
+}
 
 export default function CredentialPage({ params }: PageProps<"/[locale]/credencial/[id]">) {
   return (

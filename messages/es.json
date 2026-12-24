@@ -1,7 +1,9 @@
 {
   "Metadata": {
     "title": "SkillSpace",
-    "description": "La red para validar, consolidar, calificar y compartir habilidades reales."
+    "description": "La red para validar, consolidar, calificar y compartir habilidades reales.",
+    "profileDescription": "Habilidades de {name} respaldadas con evidencias, avales, pruebas y proyectos reales.",
+    "credentialDescription": "{name} demostró nivel {level} en un proyecto real."
   },
   "Home": {
     "tagline": "Tus habilidades, demostradas.",
@@ -14,7 +16,27 @@
     "companiesText": "Encuentra talento por habilidad verificada y nivel, no por palabras clave.",
     "projects": "Para proyectos",
     "projectsText": "Arma equipo para un reto concreto y certifica lo que aportó cada persona.",
-    "switch": "English"
+    "switch": "English",
+    "howTitle": "Cómo funciona",
+    "how": {
+      "declare": "Declara",
+      "declareText": "Agrega lo que sabes hacer, de programación a soldadura.",
+      "back": "Respalda",
+      "backText": "Sube fotos, videos o enlaces, pide avales y presenta pruebas.",
+      "project": "Demuestra",
+      "projectText": "Aporta en un proyecto real y recibe una certificación de quien lo publicó.",
+      "share": "Comparte",
+      "shareText": "Lleva tu credencial verificable a LinkedIn o a donde quieras."
+    },
+    "scoreTitle": "La confianza se gana",
+    "scoreLead": "Cada habilidad tiene un índice de 0 a 100. Pesa más lo que es más difícil de falsificar, y lo que confirman otras personas pierde peso con los años.",
+    "score": {
+      "project": "Proyecto certificado por una organización verificada",
+      "test": "Prueba práctica con pregunta de seguimiento",
+      "endorsement": "Aval de alguien que te vio trabajar",
+      "evidence": "Evidencia: foto, video, repositorio o documento"
+    },
+    "points": "hasta {points}"
   },
   "Auth": {
     "title": "Entra a SkillSpace",
@@ -24,7 +46,8 @@
     "sending": "Enviando…",
     "checkEmail": "Listo. Revisa tu correo y abre el enlace para entrar.",
     "invalidEmail": "Escribe un correo válido.",
-    "sendError": "No pudimos enviar el enlace. Intenta de nuevo en un momento."
+    "sendError": "No pudimos enviar el enlace. Intenta de nuevo en un momento.",
+    "consent": "Al entrar aceptas cómo tratamos tus datos, explicado en <link>Privacidad y datos</link>."
   },
   "Profile": {
     "title": "Mi perfil",
@@ -45,13 +68,16 @@
     "viewPublic": "Ver mi perfil público",
     "noSkills": "Todavía no ha agregado habilidades.",
     "manageSkills": "Administrar mis habilidades, evidencias y avales",
-    "manageOrganizations": "Mis organizaciones"
+    "manageOrganizations": "Mis organizaciones",
+    "githubConfirmed": "cuenta confirmada",
+    "authorConfirmed": "autoría confirmada"
   },
   "Nav": {
     "search": "Buscar talento",
     "mySkills": "Mis habilidades",
     "profile": "Mi perfil",
-    "projects": "Proyectos"
+    "projects": "Proyectos",
+    "privacy": "Privacidad y datos"
   },
   "Skills": {
     "title": "Mis habilidades",
@@ -90,7 +116,7 @@
       "demonstrated": "Demostrada"
     },
     "confidence": "Confianza {value}/100",
-    "confidenceHelp": "Suma evidencias (5 c/u, máx. 3), avales (10 c/u, más si quien avala domina la habilidad), pruebas (hasta 25) y proyectos certificados por una organización verificada (35).",
+    "confidenceHelp": "Suma evidencias (5 c/u u 8 con autoría confirmada, máx. 3), avales (10 c/u, más si quien avala domina la habilidad), pruebas (hasta 25) y proyectos certificados por una organización verificada (35).",
     "remove": "Quitar",
     "removeConfirm": "¿Quitar esta habilidad con sus evidencias y avales?",
     "askEndorsement": "Pide avales: comparte este enlace con quien te ha visto aplicar esta habilidad",
@@ -100,7 +126,7 @@
     "evidenceTitle": "Evidencias",
     "evidenceName": "Nombre de la evidencia",
     "addEvidence": "Agregar",
-    "evidenceHint": "Portafolio, repositorio, video, certificado o publicación. Debe ser un enlace público.",
+    "evidenceHint": "Portafolio, repositorio, video, certificado o publicación. El enlace debe ser público.",
     "takeTest": "Presentar una prueba práctica con IA →",
     "mapTitle": "Mapa de habilidades",
     "msg": {
@@ -111,7 +137,20 @@
       "added": "Habilidad agregada.",
       "proposed": "Propuesta enviada y agregada a tu perfil. La revisaremos pronto.",
       "invalidUrl": "El enlace debe empezar por http:// o https://",
-      "evidenceAdded": "Evidencia agregada."
+      "evidenceAdded": "Evidencia agregada.",
+      "invalidFile": "Usa una foto (JPG, PNG o WebP), un PDF o un video (MP4, WebM o MOV) de hasta 20 MB.",
+      "uploadFailed": "No pudimos subir el archivo. Puedes tener hasta 30; quita alguno o intenta de nuevo."
+    },
+    "uploadFile": "O sube un archivo",
+    "uploading": "Subiendo…",
+    "fileHint": "Foto, PDF o video de hasta 20 MB. Será público: no subas documentos de identidad ni datos de otras personas.",
+    "stepsTitle": "Primeros pasos: {done} de {total}",
+    "steps": {
+      "username": "Elige tu nombre de usuario para tener un perfil público",
+      "skill": "Agrega tu primera habilidad",
+      "evidence": "Respáldala con una evidencia",
+      "endorsement": "Pide un aval a alguien que te vio trabajar",
+      "project": "Postúlate a un proyecto"
     }
   },
   "Endorse": {
@@ -166,11 +205,14 @@
     "organizationsHelp": "Verifica solo si comprobaste que quien la registró la representa. Lo que certifica una organización verificada suma 35 puntos.",
     "noOrganizations": "Todavía no hay organizaciones.",
     "verify": "Verificar",
-    "unverify": "Quitar verificación"
+    "unverify": "Quitar verificación",
+    "reports": "Reportes por revisar",
+    "noReports": "No hay reportes pendientes.",
+    "resolve": "Marcar como resuelto"
   },
   "Test": {
     "title": "Prueba práctica: {skill}",
-    "lead": "La IA te plantea un caso real. Respóndelo por escrito como lo harías en el trabajo. La calificación suma hasta 25 puntos a tu índice de confianza. Máximo 3 pruebas por habilidad cada 30 días; tienes 3 horas para responder.",
+    "lead": "La IA te plantea un caso real y califica tu respuesta. Escríbela como lo harías en el trabajo. Después te hará una pregunta sobre lo que respondiste, con 5 minutos para contestar. La calificación suma hasta 25 puntos a tu índice de confianza. Máximo 3 pruebas por habilidad cada 30 días; tienes 3 horas para el caso.",
     "start": "Generar mi prueba",
     "generating": "Preparando tu prueba…",
     "answerPlaceholder": "Escribe tu respuesta aquí…",
@@ -188,7 +230,13 @@
       "error": "Algo falló. Intenta de nuevo.",
       "tooShort": "Tu respuesta es muy corta.",
       "notOpen": "Esta prueba ya no está abierta. Genera una nueva."
-    }
+    },
+    "reading": "Leyendo tu respuesta…",
+    "followupTitle": "Una pregunta sobre tu respuesta",
+    "followupLead": "Contesta con tus palabras, en pocas frases. Una explicación vacía o que no coincida con tu respuesta limita el puntaje.",
+    "timeLeft": "Te quedan {time}",
+    "timeUp": "Se acabó el tiempo. Envía para recibir tu calificación.",
+    "finish": "Enviar y calificar"
   },
   "Organizations": {
     "title": "Mis organizaciones",
@@ -289,6 +337,69 @@
       "already_applied": "Ya te postulaste a este proyecto.",
       "already_certified": "Ya certificaste esa habilidad en este proyecto.",
       "error": "Algo falló. Intenta de nuevo."
-    }
+    },
+    "toReview": "{count, plural, =1 {1 postulación por revisar} other {# postulaciones por revisar}}"
+  },
+  "Report": {
+    "title": "Reportar este perfil",
+    "placeholder": "¿Qué pasa con este perfil? (mínimo 10 caracteres)",
+    "submit": "Enviar reporte",
+    "sent": "Gracias. Revisaremos el reporte.",
+    "short": "Escribe al menos 10 caracteres.",
+    "duplicate": "Ya reportaste este perfil.",
+    "error": "Algo falló. Intenta de nuevo.",
+    "moderate": "Quitar evidencia",
+    "moderateConfirm": "¿Quitar esta evidencia del perfil? No se puede deshacer."
+  },
+  "Account": {
+    "githubConfirmed": "Cuenta {handle} confirmada. Tus repositorios suman 8 puntos en vez de 5.",
+    "unlink": "Desvincular",
+    "needUsername": "Primero elige y guarda tu nombre de usuario.",
+    "githubHelp": "Confirma que tus repositorios son tuyos: pega este enlace en la biografía o el sitio web de tu perfil de GitHub, escribe tu usuario y comprueba.",
+    "githubHandle": "Usuario de GitHub",
+    "check": "Comprobar",
+    "githubLinked": "Cuenta confirmada.",
+    "invalidHandle": "Ese usuario de GitHub no es válido.",
+    "githubNotFound": "No encontramos ese usuario en GitHub.",
+    "githubError": "No pudimos consultar GitHub. Intenta de nuevo en unos minutos.",
+    "githubNoLink": "Todavía no vemos el enlace en ese perfil de GitHub. Guárdalo allá y vuelve a comprobar.",
+    "notSignedIn": "Tu sesión expiró. Vuelve a entrar.",
+    "saveError": "Algo falló. Intenta de nuevo.",
+    "dataTitle": "Tus datos",
+    "export": "Descargar mis datos",
+    "delete": "Borrar mi cuenta",
+    "deleteHelp": "Se borran tu perfil, habilidades, evidencias, archivos, pruebas y los avales que diste. Tus credenciales dejan de poder verificarse. Lo que certificaste en nombre de una organización permanece sin tu nombre. No se puede deshacer.",
+    "deleteConfirm": "Escribe BORRAR para confirmar",
+    "deleteSubmit": "Borrar mi cuenta para siempre",
+    "confirmMismatch": "Escribe BORRAR para confirmar."
+  },
+  "Privacy": {
+    "title": "Privacidad y datos",
+    "lead": "Tus datos sirven para mostrar lo que sabes hacer. No los vendemos.",
+    "collect": {
+      "title": "Qué guardamos",
+      "text": "Tu correo, lo que escribes en tu perfil, tus habilidades, evidencias, archivos, avales, pruebas, postulaciones, proyectos y certificaciones."
+    },
+    "public": {
+      "title": "Qué es público",
+      "text": "Tu perfil, habilidades, evidencias, archivos, avales, proyectos y certificaciones los puede ver cualquiera. Tu correo, tus pruebas y tus postulaciones son privados. Quien publica un proyecto ve las postulaciones que recibe."
+    },
+    "ai": {
+      "title": "Uso de inteligencia artificial",
+      "text": "Las pruebas prácticas las crea y califica una IA. Es una señal entre varias y no debe ser la única base para contratar o rechazar a alguien."
+    },
+    "providers": {
+      "title": "Con quién trabajamos",
+      "text": "Supabase guarda los datos y archivos, Vercel publica el sitio y Anthropic procesa las respuestas de las pruebas. Si confirmas tu GitHub, consultamos tu perfil público allá. Estos servicios pueden procesar datos fuera de tu país."
+    },
+    "rights": {
+      "title": "Tus derechos",
+      "text": "Puedes ver, corregir y descargar tus datos, y borrar tu cuenta, desde Mi perfil."
+    },
+    "keep": {
+      "title": "Cuánto tiempo",
+      "text": "Guardamos tus datos mientras tengas la cuenta. Al borrarla se eliminan, salvo lo que certificaste en nombre de una organización, que queda sin tu nombre."
+    },
+    "contact": "Preguntas o reclamos:"
   }
 }

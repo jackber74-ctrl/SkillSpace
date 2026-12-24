@@ -20,11 +20,11 @@ export default function ProjectPage({ params }: PageProps<"/[locale]/proyectos/[
 type Person = { username: string | null; full_name: string | null };
 type Project = {
   id: number;
-  owner_id: string;
+  owner_id: string | null;
   title: string;
   description: string;
   status: string;
-  profiles: Person;
+  profiles: Person | null;
   organizations: { name: string; website: string | null; verified: boolean } | null;
   project_skills: { min_level: number; skills: Skill }[];
 };
@@ -54,7 +54,7 @@ async function ProjectDetail({ params }: { params: PageProps<"/[locale]/proyecto
     .maybeSingle();
   if (!data) notFound();
   const project = data as unknown as Project;
-  const isOwner = user?.id === project.owner_id;
+  const isOwner = Boolean(user) && user?.id === project.owner_id;
 
   const [{ data: memberRows }, { data: certifiedRows }] = await Promise.all([
     user
@@ -77,7 +77,7 @@ async function ProjectDetail({ params }: { params: PageProps<"/[locale]/proyecto
         <Link href="/proyectos" className="text-sm underline">← {t("title")}</Link>
         <h1 className="mt-2 text-3xl font-bold">{project.title}</h1>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          {t(`status.${project.status}`)} · {project.organizations ? project.organizations.name : personLink(project.profiles)}
+          {t(`status.${project.status}`)} · {project.organizations ? project.organizations.name : project.profiles ? personLink(project.profiles) : te("someone")}
           {project.organizations?.verified && ` ✓ ${t("verifiedOrg")}`}
         </p>
       </div>

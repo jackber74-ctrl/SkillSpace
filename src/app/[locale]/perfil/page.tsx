@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { getCurrentUser, type Profile } from "@/lib/supabase/server";
 import { signOut } from "../actions";
+import { siteUrl } from "@/lib/site";
+import { DataAndAccount, GithubLink } from "./account-forms";
 import { ProfileForm } from "./profile-form";
 
 export default function ProfilePage({ params }: PageProps<"/[locale]/perfil">) {
@@ -26,11 +28,14 @@ async function ProfileEditor({ locale }: { locale: string }) {
   if (!user) redirect({ href: "/login", locale });
 
   const t = await getTranslations({ locale, namespace: "Profile" });
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("id, username, full_name, headline, bio, location")
-    .eq("id", user!.id)
-    .single<Profile>();
+  const [{ data: profile }, { data: github }] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("id, username, full_name, headline, bio, location")
+      .eq("id", user!.id)
+      .single<Profile>(),
+    supabase.from("linked_accounts").select("handle").eq("user_id", user!.id).maybeSingle(),
+  ]);
 
   if (!profile) return <p className="text-red-600">{t("saveError")}</p>;
 
@@ -55,6 +60,11 @@ async function ProfileEditor({ locale }: { locale: string }) {
         </Link>
       )}
       <ProfileForm profile={profile} />
+      <GithubLink
+        handle={github?.handle ?? null}
+        profileUrl={profile.username ? `${siteUrl}/${locale}/u/${profile.username}` : null}
+      />
+      <DataAndAccount />
     </>
   );
 }

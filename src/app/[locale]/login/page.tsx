@@ -1,6 +1,7 @@
 import { Suspense, use } from "react";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { LoginForm } from "./login-form";
 
 export default function LoginPage({ params }: PageProps<"/[locale]/login">) {
@@ -15,6 +16,9 @@ export default function LoginPage({ params }: PageProps<"/[locale]/login">) {
       <Suspense fallback={null}>
         <LoginForm />
       </Suspense>
+      <p className="text-xs text-zinc-500">
+        {t.rich("consent", { link: (chunks) => <Link href="/privacidad" className="underline">{chunks}</Link> })}
+      </p>
     </main>
   );
 }
