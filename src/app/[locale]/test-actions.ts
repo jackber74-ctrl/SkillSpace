@@ -59,15 +59,21 @@ export async function submitTest(
   const supabase = await createClient();
   const { data: test } = await supabase
     .from("skill_tests")
-    .select("id, task, rubric, locale, status, user_skills(skills(name_en))")
+    .select("id, task, locale, status, user_skills(skills(name_en))")
     .eq("id", testId)
     .maybeSingle();
   if (!test || test.status !== "open") return { ok: false, message: "notOpen" };
 
+  const { data: rubric } = await supabase.rpc("get_skill_test_rubric", {
+    p_token: token(),
+    p_test_id: testId,
+  });
+  if (!rubric) return { ok: false, message: "notOpen" };
+
   const skill = (test.user_skills as unknown as { skills: { name_en: string } }).skills.name_en;
   let grade;
   try {
-    grade = await gradeAnswer(skill, test.task, test.rubric, answer, test.locale);
+    grade = await gradeAnswer(skill, test.task, rubric, answer, test.locale);
   } catch {
     return { ok: false, message: "aiError" };
   }

@@ -22,6 +22,7 @@ async function PublicProfile({ params }: { params: PageProps<"/[locale]/u/[usern
   const t = await getTranslations({ locale, namespace: "Profile" });
   const ts = await getTranslations({ locale, namespace: "Skills" });
   const te = await getTranslations({ locale, namespace: "Endorse" });
+  const tc = await getTranslations({ locale, namespace: "Credential" });
 
   const supabase = await createClient();
   const { data: profile } = await supabase
@@ -55,6 +56,17 @@ async function PublicProfile({ params }: { params: PageProps<"/[locale]/u/[usern
               <Link href={`/avalar/${us.id}`} className="text-sm underline">{te("cta")}</Link>
             </div>
             <SkillScore us={us} />
+            {(us.certifications ?? []).filter((c) => !c.revoked_at).map((c) => (
+              <div key={c.public_id} className="rounded-lg bg-violet-50 p-3 text-sm dark:bg-violet-950/40">
+                <p>{c.summary}</p>
+                <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+                  {c.organizations?.name ?? c.profiles?.full_name ?? (c.profiles?.username ? `@${c.profiles.username}` : te("someone"))}
+                  {c.organizations?.verified && ` ✓ ${tc("verifiedOrg")}`}
+                  {" · "}{c.projects?.title} · {ts("levelShort", { level: c.level })}
+                  {" · "}<Link href={`/credencial/${c.public_id}`} className="underline">{tc("view")}</Link>
+                </p>
+              </div>
+            ))}
             {(us.evidences ?? []).length > 0 && (
               <ul className="flex flex-col gap-1 text-sm">
                 {us.evidences!.map((e) => (

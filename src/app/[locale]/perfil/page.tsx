@@ -46,6 +46,9 @@ async function ProfileEditor({ locale }: { locale: string }) {
       <Link href="/perfil/habilidades" className="rounded-lg border border-zinc-200 p-4 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">
         {t("manageSkills")} →
       </Link>
+      <Link href="/perfil/organizaciones" className="rounded-lg border border-zinc-200 p-4 text-sm font-medium hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">
+        {t("manageOrganizations")} →
+      </Link>
       {profile.username && (
         <Link href={`/u/${profile.username}`} className="text-sm underline">
           {t("viewPublic")}

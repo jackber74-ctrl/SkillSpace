@@ -2,7 +2,7 @@ import { Suspense, use } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/supabase/server";
-import { ReviewButtons } from "./review-buttons";
+import { ReviewButtons, VerifyButton } from "./review-buttons";
 
 export default function AdminPage({ params }: PageProps<"/[locale]/admin">) {
   const { locale } = use(params);
@@ -23,11 +23,12 @@ async function Admin({ locale }: { locale: string }) {
   if (!me?.is_admin) notFound();
 
   const t = await getTranslations({ locale, namespace: "Admin" });
-  const [{ data: pending }, { count: people }, { count: skills }, { count: endorsements }] = await Promise.all([
+  const [{ data: pending }, { count: people }, { count: skills }, { count: endorsements }, { data: organizations }] = await Promise.all([
     supabase.from("skills").select("id, name_es, name_en, created_at, skill_areas(name_es, name_en)").eq("status", "pending").order("created_at"),
     supabase.from("profiles").select("id", { count: "exact", head: true }),
     supabase.from("user_skills").select("id", { count: "exact", head: true }),
     supabase.from("endorsements").select("id", { count: "exact", head: true }),
+    supabase.from("organizations").select("id, name, website, description, verified").order("verified").order("created_at"),
   ]);
 
   return (
@@ -48,6 +49,21 @@ async function Admin({ locale }: { locale: string }) {
               </span>
             </span>
             <ReviewButtons skillId={s.id} />
+          </li>
+        ))}
+      </ul>
+      <h2 className="text-xl font-semibold">{t("organizations")}</h2>
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("organizationsHelp")}</p>
+      {(organizations ?? []).length === 0 && <p className="text-zinc-500">{t("noOrganizations")}</p>}
+      <ul className="flex flex-col gap-2">
+        {(organizations ?? []).map((o) => (
+          <li key={o.id} className="flex items-center justify-between gap-4 rounded-lg border border-zinc-200 p-3 text-sm dark:border-zinc-800">
+            <span>
+              <strong>{o.name}</strong>
+              {o.website && <> · <a href={o.website} target="_blank" rel="noopener noreferrer nofollow" className="underline">{o.website}</a></>}
+              {o.description && <span className="block text-zinc-500">{o.description}</span>}
+            </span>
+            <VerifyButton organizationId={o.id} verified={o.verified} />
           </li>
         ))}
       </ul>

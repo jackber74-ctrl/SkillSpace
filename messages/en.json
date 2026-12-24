@@ -44,12 +44,14 @@
     "signOut": "Sign out",
     "viewPublic": "View my public profile",
     "noSkills": "No skills added yet.",
-    "manageSkills": "Manage my skills, evidence and endorsements"
+    "manageSkills": "Manage my skills, evidence and endorsements",
+    "manageOrganizations": "My organizations"
   },
   "Nav": {
     "search": "Find talent",
     "mySkills": "My skills",
-    "profile": "My profile"
+    "profile": "My profile",
+    "projects": "Projects"
   },
   "Skills": {
     "title": "My skills",
@@ -84,10 +86,11 @@
       "declared": "Self-declared",
       "withEvidence": "With evidence",
       "endorsed": "Endorsed",
-      "validated": "Validated"
+      "validated": "Validated",
+      "demonstrated": "Demonstrated"
     },
     "confidence": "Confidence {value}/100",
-    "confidenceHelp": "Adds up evidence (5 each, max 3), endorsements (10 each, more if the endorser masters the skill) and tests.",
+    "confidenceHelp": "Adds up evidence (5 each, max 3), endorsements (10 each, more if the endorser masters the skill), tests (up to 25) and projects certified by a verified organization (35).",
     "remove": "Remove",
     "removeConfirm": "Remove this skill with its evidence and endorsements?",
     "askEndorsement": "Ask for endorsements: share this link with people who have seen you use this skill",
@@ -142,13 +145,15 @@
   },
   "Search": {
     "title": "Find talent",
-    "lead": "Find people by skill, ranked by how well-backed it is.",
-    "placeholder": "Which skill are you looking for?",
+    "lead": "Find people by one or several skills, sorted by how well backed they are.",
+    "placeholder": "E.g. Python, leadership",
     "minConfidence": "Minimum confidence",
     "any": "Any confidence",
     "atLeast": "Confidence ≥ {value}",
     "submit": "Search",
-    "empty": "No people with that skill yet."
+    "empty": "Nobody matches that search yet.",
+    "hint": "Separate with commas to find people who have every skill (up to 5).",
+    "error": "The search failed. Please try again."
   },
   "Admin": {
     "title": "Administration",
@@ -156,7 +161,12 @@
     "pending": "Proposed skills",
     "none": "No pending proposals.",
     "approve": "Approve",
-    "reject": "Reject"
+    "reject": "Reject",
+    "organizations": "Organizations",
+    "organizationsHelp": "Verify only after confirming that whoever registered it represents it. What a verified organization certifies adds 35 points.",
+    "noOrganizations": "No organizations yet.",
+    "verify": "Verify",
+    "unverify": "Remove verification"
   },
   "Test": {
     "title": "Hands-on test: {skill}",
@@ -178,6 +188,107 @@
       "error": "Something went wrong. Try again.",
       "tooShort": "Your answer is too short.",
       "notOpen": "This test is no longer open. Generate a new one."
+    }
+  },
+  "Organizations": {
+    "title": "My organizations",
+    "lead": "Register your company, university, community or nonprofit to publish projects and certify contributions on its behalf.",
+    "verified": "Verified",
+    "pending": "Pending verification by SkillSpace",
+    "new": "Register an organization",
+    "name": "Name",
+    "website": "Website",
+    "description": "What does it do? (optional)",
+    "create": "Register",
+    "err": {
+      "invalid": "Check the name and the website.",
+      "not_signed_in": "Your session expired. Sign in again.",
+      "organization_limit": "You can register up to 5 organizations.",
+      "error": "Something went wrong. Please try again."
+    }
+  },
+  "Credential": {
+    "valid": "Valid credential",
+    "revoked": "Revoked credential",
+    "person": "Person",
+    "level": "Demonstrated level",
+    "certifiedBy": "Certified by",
+    "project": "Project",
+    "date": "Date",
+    "verifiedOrg": "verified organization",
+    "unverified": "not verified",
+    "addToLinkedIn": "Add to LinkedIn",
+    "download": "Download signed credential",
+    "view": "View credential",
+    "explain": "SkillSpace issues this credential in the Open Badges 3.0 format. This page always shows its current status."
+  },
+  "Projects": {
+    "title": "Projects",
+    "lead": "Contribute to real projects. When you finish, the publisher certifies what you demonstrated and it stays on your profile.",
+    "publish": "Publish a project",
+    "mine": "My projects",
+    "open": "Open projects",
+    "empty": "No other open projects right now. Publish yours.",
+    "status": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "name": "Project name",
+    "description": "Description",
+    "descriptionHint": "What needs to be achieved, by when, and what participants get.",
+    "skills": "Skills needed",
+    "removeSkill": "Remove {skill}",
+    "minLevel": "Minimum expected level",
+    "publishAs": "Publish as",
+    "asPerson": "Myself",
+    "weightNote": "What a verified organization certifies adds 35 confidence points. Unverified, it counts like an endorsement.",
+    "manageOrganizations": "My organizations",
+    "fromLevel": "from level {level}",
+    "verifiedOrg": "verified organization",
+    "signInToApply": "Sign in to apply",
+    "applyMessage": "Why are you a good fit for this project? (optional)",
+    "applyNote": "Only the publisher will see your application. If they certify you, the certification will be public on your profile.",
+    "apply": "Apply",
+    "withdraw": "Withdraw my application",
+    "application": {
+      "applied": "Your application is under review.",
+      "accepted": "You are part of this project.",
+      "declined": "You were not selected for this project this time."
+    },
+    "team": "Applications and team",
+    "findTalent": "Find talent for this project",
+    "noApplications": "No applications yet.",
+    "member": {
+      "applied": "to review",
+      "accepted": "on the team",
+      "declined": "not selected"
+    },
+    "accept": "Accept",
+    "decline": "Decline",
+    "close": "Close project",
+    "closeConfirm": "Close the project? It will stop taking applications, but you can still certify contributions.",
+    "certifyTitle": "Certify a contribution",
+    "levelShown": "Level demonstrated",
+    "summaryHint": "What they delivered and the result (at least 20 characters)",
+    "certify": "Certify",
+    "certified": "Certified contributions",
+    "viewCredential": "View credential",
+    "revoke": "Revoke",
+    "revokeConfirm": "Revoke this certification? This cannot be undone.",
+    "revoked": "Revoked",
+    "err": {
+      "invalid": "Check the name and the description (at least 20 characters).",
+      "invalid_certification": "Choose the level and describe the contribution in at least 20 characters.",
+      "invalid_skills": "Choose 1 to 8 skills from the catalog.",
+      "not_signed_in": "Your session expired. Sign in again.",
+      "not_owner": "You do not have permission to do this.",
+      "project_limit": "You reached the limit of 10 projects per day.",
+      "not_open": "This project no longer takes applications.",
+      "need_username": "Before applying, choose your username in My profile.",
+      "application_limit": "You reached the limit of 20 applications per day.",
+      "already_applied": "You already applied to this project.",
+      "already_certified": "You already certified that skill in this project.",
+      "error": "Something went wrong. Please try again."
     }
   }
 }

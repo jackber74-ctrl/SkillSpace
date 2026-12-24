@@ -44,12 +44,14 @@
     "signOut": "Cerrar sesión",
     "viewPublic": "Ver mi perfil público",
     "noSkills": "Todavía no ha agregado habilidades.",
-    "manageSkills": "Administrar mis habilidades, evidencias y avales"
+    "manageSkills": "Administrar mis habilidades, evidencias y avales",
+    "manageOrganizations": "Mis organizaciones"
   },
   "Nav": {
     "search": "Buscar talento",
     "mySkills": "Mis habilidades",
-    "profile": "Mi perfil"
+    "profile": "Mi perfil",
+    "projects": "Proyectos"
   },
   "Skills": {
     "title": "Mis habilidades",
@@ -84,10 +86,11 @@
       "declared": "Declarada",
       "withEvidence": "Con evidencia",
       "endorsed": "Avalada",
-      "validated": "Validada"
+      "validated": "Validada",
+      "demonstrated": "Demostrada"
     },
     "confidence": "Confianza {value}/100",
-    "confidenceHelp": "Suma evidencias (5 c/u, máx. 3), avales (10 c/u, más si quien avala domina la habilidad) y pruebas.",
+    "confidenceHelp": "Suma evidencias (5 c/u, máx. 3), avales (10 c/u, más si quien avala domina la habilidad), pruebas (hasta 25) y proyectos certificados por una organización verificada (35).",
     "remove": "Quitar",
     "removeConfirm": "¿Quitar esta habilidad con sus evidencias y avales?",
     "askEndorsement": "Pide avales: comparte este enlace con quien te ha visto aplicar esta habilidad",
@@ -142,13 +145,15 @@
   },
   "Search": {
     "title": "Buscar talento",
-    "lead": "Encuentra personas por habilidad, ordenadas por qué tan respaldada está.",
-    "placeholder": "¿Qué habilidad buscas?",
+    "lead": "Encuentra personas por una o varias habilidades, ordenadas por qué tan respaldadas están.",
+    "placeholder": "Ej.: Python, liderazgo",
     "minConfidence": "Confianza mínima",
     "any": "Cualquier confianza",
     "atLeast": "Confianza ≥ {value}",
     "submit": "Buscar",
-    "empty": "Aún no hay personas con esa habilidad."
+    "empty": "Aún no hay personas que cumplan esa búsqueda.",
+    "hint": "Separa con comas para encontrar a quien reúna todas las habilidades (máximo 5).",
+    "error": "La búsqueda falló. Intenta de nuevo."
   },
   "Admin": {
     "title": "Administración",
@@ -156,7 +161,12 @@
     "pending": "Habilidades propuestas",
     "none": "No hay propuestas pendientes.",
     "approve": "Aprobar",
-    "reject": "Rechazar"
+    "reject": "Rechazar",
+    "organizations": "Organizaciones",
+    "organizationsHelp": "Verifica solo si comprobaste que quien la registró la representa. Lo que certifica una organización verificada suma 35 puntos.",
+    "noOrganizations": "Todavía no hay organizaciones.",
+    "verify": "Verificar",
+    "unverify": "Quitar verificación"
   },
   "Test": {
     "title": "Prueba práctica: {skill}",
@@ -178,6 +188,107 @@
       "error": "Algo falló. Intenta de nuevo.",
       "tooShort": "Tu respuesta es muy corta.",
       "notOpen": "Esta prueba ya no está abierta. Genera una nueva."
+    }
+  },
+  "Organizations": {
+    "title": "Mis organizaciones",
+    "lead": "Registra tu empresa, universidad, comunidad o fundación para publicar proyectos y certificar aportes en su nombre.",
+    "verified": "Verificada",
+    "pending": "Pendiente de verificación por SkillSpace",
+    "new": "Registrar una organización",
+    "name": "Nombre",
+    "website": "Sitio web",
+    "description": "¿Qué hace? (opcional)",
+    "create": "Registrar",
+    "err": {
+      "invalid": "Revisa el nombre y el sitio web.",
+      "not_signed_in": "Tu sesión expiró. Vuelve a entrar.",
+      "organization_limit": "Puedes registrar hasta 5 organizaciones.",
+      "error": "Algo falló. Intenta de nuevo."
+    }
+  },
+  "Credential": {
+    "valid": "Credencial vigente",
+    "revoked": "Credencial revocada",
+    "person": "Persona",
+    "level": "Nivel demostrado",
+    "certifiedBy": "Certificada por",
+    "project": "Proyecto",
+    "date": "Fecha",
+    "verifiedOrg": "organización verificada",
+    "unverified": "sin verificar",
+    "addToLinkedIn": "Agregar a LinkedIn",
+    "download": "Descargar credencial firmada",
+    "view": "Ver credencial",
+    "explain": "SkillSpace emite esta credencial en formato Open Badges 3.0. Esta página muestra siempre su estado actual."
+  },
+  "Projects": {
+    "title": "Proyectos",
+    "lead": "Aporta en proyectos reales. Al terminar, quien lo publicó certifica lo que demostraste y queda en tu perfil.",
+    "publish": "Publicar un proyecto",
+    "mine": "Mis proyectos",
+    "open": "Proyectos abiertos",
+    "empty": "No hay más proyectos abiertos por ahora. Publica el tuyo.",
+    "status": {
+      "open": "Abierto",
+      "closed": "Cerrado"
+    },
+    "name": "Nombre del proyecto",
+    "description": "Descripción",
+    "descriptionHint": "Qué hay que lograr, en cuánto tiempo y qué recibe quien participa.",
+    "skills": "Habilidades que se necesitan",
+    "removeSkill": "Quitar {skill}",
+    "minLevel": "Nivel mínimo esperado",
+    "publishAs": "Publicar como",
+    "asPerson": "A título personal",
+    "weightNote": "Lo que certifica una organización verificada suma 35 puntos de confianza. Sin verificar, pesa como un aval.",
+    "manageOrganizations": "Mis organizaciones",
+    "fromLevel": "desde nivel {level}",
+    "verifiedOrg": "organización verificada",
+    "signInToApply": "Entra para postularte",
+    "applyMessage": "¿Por qué encajas en este proyecto? (opcional)",
+    "applyNote": "Solo quien publicó el proyecto verá tu postulación. Si te certifica, la certificación será pública en tu perfil.",
+    "apply": "Postularme",
+    "withdraw": "Retirar mi postulación",
+    "application": {
+      "applied": "Tu postulación está en revisión.",
+      "accepted": "Haces parte de este proyecto.",
+      "declined": "Esta vez no fuiste seleccionado para el proyecto."
+    },
+    "team": "Postulaciones y equipo",
+    "findTalent": "Buscar talento para este proyecto",
+    "noApplications": "Todavía no hay postulaciones.",
+    "member": {
+      "applied": "por revisar",
+      "accepted": "en el equipo",
+      "declined": "no seleccionado"
+    },
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "close": "Cerrar proyecto",
+    "closeConfirm": "¿Cerrar el proyecto? Ya no recibirá postulaciones, pero podrás certificar aportes.",
+    "certifyTitle": "Certificar un aporte",
+    "levelShown": "Nivel que demostró",
+    "summaryHint": "Qué entregó y con qué resultado (mínimo 20 caracteres)",
+    "certify": "Certificar",
+    "certified": "Aportes certificados",
+    "viewCredential": "Ver credencial",
+    "revoke": "Revocar",
+    "revokeConfirm": "¿Revocar esta certificación? No se puede deshacer.",
+    "revoked": "Revocada",
+    "err": {
+      "invalid": "Revisa el nombre y la descripción (mínimo 20 caracteres).",
+      "invalid_certification": "Elige el nivel y describe el aporte con al menos 20 caracteres.",
+      "invalid_skills": "Elige entre 1 y 8 habilidades del catálogo.",
+      "not_signed_in": "Tu sesión expiró. Vuelve a entrar.",
+      "not_owner": "No tienes permiso para hacer esto.",
+      "project_limit": "Llegaste al límite de 10 proyectos por día.",
+      "not_open": "Este proyecto ya no recibe postulaciones.",
+      "need_username": "Antes de postularte, elige tu nombre de usuario en Mi perfil.",
+      "application_limit": "Llegaste al límite de 20 postulaciones por día.",
+      "already_applied": "Ya te postulaste a este proyecto.",
+      "already_certified": "Ya certificaste esa habilidad en este proyecto.",
+      "error": "Algo falló. Intenta de nuevo."
     }
   }
 }
