@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { skillState, type UserSkill } from "@/lib/skills";
 
 const tone: Record<string, string> = {
+  demonstrated: "bg-violet-100 text-violet-900 dark:bg-violet-950 dark:text-violet-200",
   validated: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200",
   endorsed: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
   withEvidence: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200",

@@ -3,6 +3,7 @@
 import { useActionState, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { LEVELS, skillName, type UserSkill } from "@/lib/skills";
+import { FileUpload } from "./file-upload";
 import { SkillScoreClient } from "./skill-score-client";
 import { addEvidence, removeEvidence, removeSkill, updateLevel } from "../../skill-actions";
 
@@ -89,6 +90,7 @@ export function SkillCard({ us, origin, testsEnabled }: { us: UserSkill; origin:
         </form>
         {state && !state.ok && <p className="text-xs text-red-600">{t(`msg.${state.message}`)}</p>}
         <p className="text-xs text-zinc-500">{t("evidenceHint")}</p>
+        <FileUpload userSkillId={us.id} />
       </div>
     </li>
   );

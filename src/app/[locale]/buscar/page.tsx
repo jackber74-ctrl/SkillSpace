@@ -31,30 +31,30 @@ type Row = UserSkill & { profiles: { username: string | null; full_name: string 
 
 async function Results({ locale, searchParams }: { locale: string; searchParams: PageProps<"/[locale]/buscar">["searchParams"] }) {
   const sp = await searchParams;
-  const q = String(sp.q ?? "").trim().replace(/[%_,()]/g, " ").slice(0, 60);
-  const min = Math.max(0, Math.min(100, Number(sp.min ?? 0) || 0));
+  const q = String(sp.q ?? "").trim().slice(0, 200);
+  const min = Math.max(0, Math.min(100, Math.round(Number(sp.min ?? 0)) || 0));
   const t = await getTranslations({ locale, namespace: "Search" });
+  const terms = q.split(/[,;]/).map((x) => x.trim()).filter((x) => x.length >= 2).slice(0, 5);
 
-  let rows: Row[] = [];
-  if (q.length >= 2) {
+  const people: { userId: string; rows: Row[] }[] = [];
+  let failed = false;
+  if (terms.length) {
     const supabase = await createClient();
-    const { data: skills } = await supabase
-      .from("skills")
-      .select("id")
-      .eq("status", "approved")
-      .or(`name_es.ilike.%${q}%,name_en.ilike.%${q}%`)
-      .limit(50);
-    const ids = (skills ?? []).map((s) => s.id);
-    if (ids.length) {
-      const { data } = await supabase
+    const { data: matches, error } = await supabase.rpc("search_talent", { p_terms: terms, p_min: min });
+    failed = Boolean(error);
+    const found = (matches ?? []) as { user_id: string; user_skill_ids: number[] }[];
+    if (found.length) {
+      const { data, error: rowsError } = await supabase
         .from("user_skills")
-        .select("id, user_id, declared_level, confidence, verified_level, skills(id, slug, name_es, name_en), evidences(id), endorsements(id), profiles!inner(username, full_name, headline, location)")
-        .in("skill_id", ids)
-        .gte("confidence", min)
-        .not("profiles.username", "is", null)
-        .order("confidence", { ascending: false })
-        .limit(50);
-      rows = (data ?? []) as unknown as Row[];
+        .select("id, user_id, declared_level, confidence, verified_level, skills(id, slug, name_es, name_en), evidences(id), endorsements(id), certifications(public_id, revoked_at, organizations(verified)), profiles!inner(username, full_name, headline, location)")
+        .in("id", found.flatMap((m) => m.user_skill_ids))
+        .order("confidence", { ascending: false });
+      failed = Boolean(rowsError);
+      const rows = (data ?? []) as unknown as Row[];
+      for (const m of found) {
+        const own = rows.filter((r) => r.user_id === m.user_id);
+        if (own.length) people.push({ userId: m.user_id, rows: own });
+      }
     }
   }
 
@@ -70,20 +70,30 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
         </select>
         <button type="submit" className="rounded-lg bg-zinc-900 px-5 py-2 text-white dark:bg-white dark:text-zinc-900">{t("submit")}</button>
       </form>
-      {q.length >= 2 && rows.length === 0 && <p className="text-zinc-500">{t("empty")}</p>}
+      <p className="-mt-3 text-xs text-zinc-500">{t("hint")}</p>
+      {failed && <p className="text-red-600">{t("error")}</p>}
+      {!failed && terms.length > 0 && people.length === 0 && <p className="text-zinc-500">{t("empty")}</p>}
       <ul className="flex flex-col gap-3">
-        {rows.map((r) => (
-          <li key={r.id} className="flex flex-col gap-2 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <Link href={`/u/${r.profiles.username}`} className="text-lg font-semibold underline">
-                {r.profiles.full_name ?? `@${r.profiles.username}`}
-              </Link>
-              <span className="text-sm text-zinc-500">{skillName(r.skills, locale)}{r.profiles.location ? ` · ${r.profiles.location}` : ""}</span>
-            </div>
-            {r.profiles.headline && <p className="text-sm text-zinc-600 dark:text-zinc-400">{r.profiles.headline}</p>}
-            <SkillScore us={r} />
-          </li>
-        ))}
+        {people.map(({ userId, rows }) => {
+          const person = rows[0].profiles;
+          return (
+            <li key={userId} className="flex flex-col gap-2 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <Link href={`/u/${person.username}`} className="text-lg font-semibold underline">
+                  {person.full_name ?? `@${person.username}`}
+                </Link>
+                {person.location && <span className="text-sm text-zinc-500">{person.location}</span>}
+              </div>
+              {person.headline && <p className="text-sm text-zinc-600 dark:text-zinc-400">{person.headline}</p>}
+              {rows.map((r) => (
+                <div key={r.id} className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="font-medium">{skillName(r.skills, locale)}</span>
+                  <SkillScore us={r} />
+                </div>
+              ))}
+            </li>
+          );
+        })}
       </ul>
     </>
   );

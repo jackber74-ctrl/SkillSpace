@@ -1,7 +1,9 @@
 {
   "Metadata": {
     "title": "SkillSpace",
-    "description": "The network to validate, consolidate, rate and share real skills."
+    "description": "The network to validate, consolidate, rate and share real skills.",
+    "profileDescription": "{name}'s skills, backed by evidence, endorsements, tests and real projects.",
+    "credentialDescription": "{name} demonstrated level {level} in a real project."
   },
   "Home": {
     "tagline": "Your skills, proven.",
@@ -14,7 +16,27 @@
     "companiesText": "Find talent by verified skill and level, not by keywords.",
     "projects": "For projects",
     "projectsText": "Build a team for a specific challenge and certify what each person contributed.",
-    "switch": "Español"
+    "switch": "Español",
+    "howTitle": "How it works",
+    "how": {
+      "declare": "Declare",
+      "declareText": "Add what you can do, from coding to welding.",
+      "back": "Back it up",
+      "backText": "Upload photos, videos or links, ask for endorsements and take tests.",
+      "project": "Demonstrate",
+      "projectText": "Contribute to a real project and get certified by its publisher.",
+      "share": "Share",
+      "shareText": "Take your verifiable credential to LinkedIn or anywhere."
+    },
+    "scoreTitle": "Confidence is earned",
+    "scoreLead": "Each skill has an index from 0 to 100. What is harder to fake weighs more, and what other people confirm loses weight over the years.",
+    "score": {
+      "project": "Project certified by a verified organization",
+      "test": "Hands-on test with a follow-up question",
+      "endorsement": "Endorsement from someone who saw you work",
+      "evidence": "Evidence: photo, video, repository or document"
+    },
+    "points": "up to {points}"
   },
   "Auth": {
     "title": "Sign in to SkillSpace",
@@ -24,7 +46,8 @@
     "sending": "Sending…",
     "checkEmail": "Done. Check your email and open the link to sign in.",
     "invalidEmail": "Enter a valid email.",
-    "sendError": "We could not send the link. Try again in a moment."
+    "sendError": "We could not send the link. Try again in a moment.",
+    "consent": "By signing in you accept how we handle your data, explained in <link>Privacy and data</link>."
   },
   "Profile": {
     "title": "My profile",
@@ -44,12 +67,17 @@
     "signOut": "Sign out",
     "viewPublic": "View my public profile",
     "noSkills": "No skills added yet.",
-    "manageSkills": "Manage my skills, evidence and endorsements"
+    "manageSkills": "Manage my skills, evidence and endorsements",
+    "manageOrganizations": "My organizations",
+    "githubConfirmed": "confirmed account",
+    "authorConfirmed": "authorship confirmed"
   },
   "Nav": {
     "search": "Find talent",
     "mySkills": "My skills",
-    "profile": "My profile"
+    "profile": "My profile",
+    "projects": "Projects",
+    "privacy": "Privacy and data"
   },
   "Skills": {
     "title": "My skills",
@@ -84,10 +112,11 @@
       "declared": "Self-declared",
       "withEvidence": "With evidence",
       "endorsed": "Endorsed",
-      "validated": "Validated"
+      "validated": "Validated",
+      "demonstrated": "Demonstrated"
     },
     "confidence": "Confidence {value}/100",
-    "confidenceHelp": "Adds up evidence (5 each, max 3), endorsements (10 each, more if the endorser masters the skill) and tests.",
+    "confidenceHelp": "Adds up evidence (5 each, or 8 with confirmed authorship, max 3), endorsements (10 each, more if the endorser masters the skill), tests (up to 25) and projects certified by a verified organization (35).",
     "remove": "Remove",
     "removeConfirm": "Remove this skill with its evidence and endorsements?",
     "askEndorsement": "Ask for endorsements: share this link with people who have seen you use this skill",
@@ -97,7 +126,7 @@
     "evidenceTitle": "Evidence",
     "evidenceName": "Evidence name",
     "addEvidence": "Add",
-    "evidenceHint": "Portfolio, repository, video, certificate or publication. It must be a public link.",
+    "evidenceHint": "Portfolio, repository, video, certificate or publication. The link must be public.",
     "takeTest": "Take a hands-on AI-graded test →",
     "mapTitle": "Skill map",
     "msg": {
@@ -108,7 +137,20 @@
       "added": "Skill added.",
       "proposed": "Proposal sent and added to your profile. We will review it soon.",
       "invalidUrl": "The link must start with http:// or https://",
-      "evidenceAdded": "Evidence added."
+      "evidenceAdded": "Evidence added.",
+      "invalidFile": "Use a photo (JPG, PNG or WebP), a PDF or a video (MP4, WebM or MOV) up to 20 MB.",
+      "uploadFailed": "We could not upload the file. You can have up to 30; remove one or try again."
+    },
+    "uploadFile": "Or upload a file",
+    "uploading": "Uploading…",
+    "fileHint": "Photo, PDF or video up to 20 MB. It will be public: do not upload identity documents or other people's data.",
+    "stepsTitle": "First steps: {done} of {total}",
+    "steps": {
+      "username": "Choose your username to get a public profile",
+      "skill": "Add your first skill",
+      "evidence": "Back it up with evidence",
+      "endorsement": "Ask someone who saw you work for an endorsement",
+      "project": "Apply to a project"
     }
   },
   "Endorse": {
@@ -142,13 +184,15 @@
   },
   "Search": {
     "title": "Find talent",
-    "lead": "Find people by skill, ranked by how well-backed it is.",
-    "placeholder": "Which skill are you looking for?",
+    "lead": "Find people by one or several skills, sorted by how well backed they are.",
+    "placeholder": "E.g. Python, leadership",
     "minConfidence": "Minimum confidence",
     "any": "Any confidence",
     "atLeast": "Confidence ≥ {value}",
     "submit": "Search",
-    "empty": "No people with that skill yet."
+    "empty": "Nobody matches that search yet.",
+    "hint": "Separate with commas to find people who have every skill (up to 5).",
+    "error": "The search failed. Please try again."
   },
   "Admin": {
     "title": "Administration",
@@ -156,11 +200,19 @@
     "pending": "Proposed skills",
     "none": "No pending proposals.",
     "approve": "Approve",
-    "reject": "Reject"
+    "reject": "Reject",
+    "organizations": "Organizations",
+    "organizationsHelp": "Verify only after confirming that whoever registered it represents it. What a verified organization certifies adds 35 points.",
+    "noOrganizations": "No organizations yet.",
+    "verify": "Verify",
+    "unverify": "Remove verification",
+    "reports": "Reports to review",
+    "noReports": "No pending reports.",
+    "resolve": "Mark as resolved"
   },
   "Test": {
     "title": "Hands-on test: {skill}",
-    "lead": "The AI gives you a real-world case. Answer it in writing as you would at work. The grade adds up to 25 points to your confidence score. Up to 3 tests per skill every 30 days; you have 3 hours to answer.",
+    "lead": "AI gives you a real case and grades your answer. Write it as you would at work. Then it asks one question about what you answered, with 5 minutes to reply. The grade adds up to 25 points to your confidence index. Up to 3 tests per skill every 30 days; you have 3 hours for the case.",
     "start": "Generate my test",
     "generating": "Preparing your test…",
     "answerPlaceholder": "Write your answer here…",
@@ -178,6 +230,176 @@
       "error": "Something went wrong. Try again.",
       "tooShort": "Your answer is too short.",
       "notOpen": "This test is no longer open. Generate a new one."
+    },
+    "reading": "Reading your answer…",
+    "followupTitle": "One question about your answer",
+    "followupLead": "Reply in your own words, in a few sentences. An empty explanation, or one that does not match your answer, limits the score.",
+    "timeLeft": "{time} left",
+    "timeUp": "Time is up. Submit to get your grade.",
+    "finish": "Submit and grade"
+  },
+  "Organizations": {
+    "title": "My organizations",
+    "lead": "Register your company, university, community or nonprofit to publish projects and certify contributions on its behalf.",
+    "verified": "Verified",
+    "pending": "Pending verification by SkillSpace",
+    "new": "Register an organization",
+    "name": "Name",
+    "website": "Website",
+    "description": "What does it do? (optional)",
+    "create": "Register",
+    "err": {
+      "invalid": "Check the name and the website.",
+      "not_signed_in": "Your session expired. Sign in again.",
+      "organization_limit": "You can register up to 5 organizations.",
+      "error": "Something went wrong. Please try again."
     }
+  },
+  "Credential": {
+    "valid": "Valid credential",
+    "revoked": "Revoked credential",
+    "person": "Person",
+    "level": "Demonstrated level",
+    "certifiedBy": "Certified by",
+    "project": "Project",
+    "date": "Date",
+    "verifiedOrg": "verified organization",
+    "unverified": "not verified",
+    "addToLinkedIn": "Add to LinkedIn",
+    "download": "Download signed credential",
+    "view": "View credential",
+    "explain": "SkillSpace issues this credential in the Open Badges 3.0 format. This page always shows its current status."
+  },
+  "Projects": {
+    "title": "Projects",
+    "lead": "Contribute to real projects. When you finish, the publisher certifies what you demonstrated and it stays on your profile.",
+    "publish": "Publish a project",
+    "mine": "My projects",
+    "open": "Open projects",
+    "empty": "No other open projects right now. Publish yours.",
+    "status": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "name": "Project name",
+    "description": "Description",
+    "descriptionHint": "What needs to be achieved, by when, and what participants get.",
+    "skills": "Skills needed",
+    "removeSkill": "Remove {skill}",
+    "minLevel": "Minimum expected level",
+    "publishAs": "Publish as",
+    "asPerson": "Myself",
+    "weightNote": "What a verified organization certifies adds 35 confidence points. Unverified, it counts like an endorsement.",
+    "manageOrganizations": "My organizations",
+    "fromLevel": "from level {level}",
+    "verifiedOrg": "verified organization",
+    "signInToApply": "Sign in to apply",
+    "applyMessage": "Why are you a good fit for this project? (optional)",
+    "applyNote": "Only the publisher will see your application. If they certify you, the certification will be public on your profile.",
+    "apply": "Apply",
+    "withdraw": "Withdraw my application",
+    "application": {
+      "applied": "Your application is under review.",
+      "accepted": "You are part of this project.",
+      "declined": "You were not selected for this project this time."
+    },
+    "team": "Applications and team",
+    "findTalent": "Find talent for this project",
+    "noApplications": "No applications yet.",
+    "member": {
+      "applied": "to review",
+      "accepted": "on the team",
+      "declined": "not selected"
+    },
+    "accept": "Accept",
+    "decline": "Decline",
+    "close": "Close project",
+    "closeConfirm": "Close the project? It will stop taking applications, but you can still certify contributions.",
+    "certifyTitle": "Certify a contribution",
+    "levelShown": "Level demonstrated",
+    "summaryHint": "What they delivered and the result (at least 20 characters)",
+    "certify": "Certify",
+    "certified": "Certified contributions",
+    "viewCredential": "View credential",
+    "revoke": "Revoke",
+    "revokeConfirm": "Revoke this certification? This cannot be undone.",
+    "revoked": "Revoked",
+    "err": {
+      "invalid": "Check the name and the description (at least 20 characters).",
+      "invalid_certification": "Choose the level and describe the contribution in at least 20 characters.",
+      "invalid_skills": "Choose 1 to 8 skills from the catalog.",
+      "not_signed_in": "Your session expired. Sign in again.",
+      "not_owner": "You do not have permission to do this.",
+      "project_limit": "You reached the limit of 10 projects per day.",
+      "not_open": "This project no longer takes applications.",
+      "need_username": "Before applying, choose your username in My profile.",
+      "application_limit": "You reached the limit of 20 applications per day.",
+      "already_applied": "You already applied to this project.",
+      "already_certified": "You already certified that skill in this project.",
+      "error": "Something went wrong. Please try again."
+    },
+    "toReview": "{count, plural, =1 {1 application to review} other {# applications to review}}"
+  },
+  "Report": {
+    "title": "Report this profile",
+    "placeholder": "What is wrong with this profile? (at least 10 characters)",
+    "submit": "Send report",
+    "sent": "Thank you. We will review the report.",
+    "short": "Write at least 10 characters.",
+    "duplicate": "You already reported this profile.",
+    "error": "Something went wrong. Please try again.",
+    "moderate": "Remove evidence",
+    "moderateConfirm": "Remove this evidence from the profile? This cannot be undone."
+  },
+  "Account": {
+    "githubConfirmed": "Account {handle} confirmed. Your repositories add 8 points instead of 5.",
+    "unlink": "Unlink",
+    "needUsername": "First choose and save your username.",
+    "githubHelp": "Confirm that your repositories are yours: paste this link in the bio or website of your GitHub profile, type your handle and check.",
+    "githubHandle": "GitHub handle",
+    "check": "Check",
+    "githubLinked": "Account confirmed.",
+    "invalidHandle": "That GitHub handle is not valid.",
+    "githubNotFound": "We could not find that user on GitHub.",
+    "githubError": "We could not reach GitHub. Try again in a few minutes.",
+    "githubNoLink": "We cannot see the link on that GitHub profile yet. Save it there and check again.",
+    "notSignedIn": "Your session expired. Sign in again.",
+    "saveError": "Something went wrong. Please try again.",
+    "dataTitle": "Your data",
+    "export": "Download my data",
+    "delete": "Delete my account",
+    "deleteHelp": "This deletes your profile, skills, evidence, files, tests and the endorsements you gave. Your credentials can no longer be verified. What you certified on behalf of an organization stays, without your name. This cannot be undone.",
+    "deleteConfirm": "Type DELETE to confirm",
+    "deleteSubmit": "Delete my account forever",
+    "confirmMismatch": "Type DELETE to confirm."
+  },
+  "Privacy": {
+    "title": "Privacy and data",
+    "lead": "Your data is used to show what you can do. We do not sell it.",
+    "collect": {
+      "title": "What we store",
+      "text": "Your email, what you write on your profile, your skills, evidence, files, endorsements, tests, applications, projects and certifications."
+    },
+    "public": {
+      "title": "What is public",
+      "text": "Anyone can see your profile, skills, evidence, files, endorsements, projects and certifications. Your email, tests and applications are private. Project publishers see the applications they receive."
+    },
+    "ai": {
+      "title": "Use of artificial intelligence",
+      "text": "Hands-on tests are created and graded by AI. They are one signal among several and must not be the only basis for hiring or rejecting someone."
+    },
+    "providers": {
+      "title": "Who we work with",
+      "text": "Supabase stores data and files, Vercel hosts the site and Anthropic processes test answers. If you confirm your GitHub, we look up your public profile there. These services may process data outside your country."
+    },
+    "rights": {
+      "title": "Your rights",
+      "text": "You can view, correct and download your data, and delete your account, from My profile."
+    },
+    "keep": {
+      "title": "How long",
+      "text": "We keep your data while you have an account. Deleting it removes your data, except what you certified on behalf of an organization, which stays without your name."
+    },
+    "contact": "Questions or complaints:"
   }
 }
