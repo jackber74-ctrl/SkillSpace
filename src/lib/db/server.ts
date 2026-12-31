@@ -59,10 +59,17 @@ async function visitorToken(): Promise<string> {
   return visitor.token;
 }
 
+// Las páginas tratan un fallo como lista vacía: sin este registro, una base caída parecería "sin resultados"
+const loggedFetch: typeof fetch = async (input, init) => {
+  const res = await fetch(input, init);
+  if (!res.ok) console.error("Data API", res.status, (await res.clone().text()).slice(0, 300));
+  return res;
+};
+
 function dataClient(token: string) {
   return new NeonPostgrestClient({
     dataApiUrl: dataUrl,
-    options: { global: { fetch, headers: { Authorization: `Bearer ${token}` } } },
+    options: { global: { fetch: loggedFetch, headers: { Authorization: `Bearer ${token}` } } },
   });
 }
 
