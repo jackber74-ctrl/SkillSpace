@@ -1,6 +1,7 @@
 import "server-only";
 import { createAuthServer, extractNeonAuthCookies } from "@neon/auth/server";
 import { NeonPostgrestClient } from "@neon/postgrest-js";
+import { io } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
 
@@ -52,6 +53,7 @@ async function fetchToken(): Promise<string | null> {
 // El token de visitante no lleva datos de nadie: se reutiliza hasta poco antes de vencer
 let visitor: { token: string; until: number } | undefined;
 async function visitorToken(): Promise<string> {
+  await io();
   if (visitor && visitor.until > Date.now()) return visitor.token;
   const { data, error } = await auth().getAnonymousToken();
   if (!data?.token) throw new Error(`Sin token de visitante: ${error?.message ?? "respuesta vacía"}`);
