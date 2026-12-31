@@ -8,8 +8,9 @@ import { cache } from "react";
  * Cuentas (Neon Auth) y datos (Neon Data API). La base aplica los permisos de cada persona
  * con RLS: aquí solo se envía su token, o el de visitante si no ha entrado.
  */
-const authUrl = process.env.NEON_AUTH_BASE_URL ?? "";
-const dataUrl = process.env.NEON_DATA_API_URL ?? "";
+// Los nombres SKILLSPACE_* mandan sobre los que pone la integración de Vercel, que puede apuntar a otra base
+const authUrl = process.env.SKILLSPACE_AUTH_URL || process.env.NEON_AUTH_BASE_URL || "";
+const dataUrl = process.env.SKILLSPACE_DATA_API_URL || process.env.NEON_DATA_API_URL || "";
 const secret = process.env.NEON_AUTH_COOKIE_SECRET ?? "";
 export const dbConfigured = Boolean(authUrl && dataUrl && secret);
 
@@ -34,7 +35,7 @@ async function requestContext() {
 
 let server: ReturnType<typeof createAuthServer> | undefined;
 export function auth() {
-  if (!dbConfigured) throw new Error("Faltan NEON_AUTH_BASE_URL, NEON_DATA_API_URL o NEON_AUTH_COOKIE_SECRET");
+  if (!dbConfigured) throw new Error("Faltan SKILLSPACE_AUTH_URL, SKILLSPACE_DATA_API_URL o NEON_AUTH_COOKIE_SECRET");
   return (server ??= createAuthServer({ baseUrl: authUrl, cookieSecret: secret, context: requestContext }));
 }
 

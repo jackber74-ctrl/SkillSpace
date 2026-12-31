@@ -14,8 +14,8 @@ Red para validar, consolidar, calificar y compartir habilidades reales.
 
 | Variable | Para qué |
 | --- | --- |
-| `NEON_AUTH_BASE_URL` | Dirección de Neon Auth (la pone la integración de Vercel) |
-| `NEON_DATA_API_URL` | Dirección de la Data API de Neon |
+| `SKILLSPACE_AUTH_URL` | Dirección de Neon Auth. Si falta, se usa `NEON_AUTH_BASE_URL`, que pone la integración de Vercel |
+| `SKILLSPACE_DATA_API_URL` | Dirección de la Data API de Neon. Si falta, se usa `NEON_DATA_API_URL` |
 | `NEON_AUTH_COOKIE_SECRET` | Texto aleatorio de 32 caracteres o más que firma las cookies |
 | `SKILLSPACE_GRADER_TOKEN` | Token del servidor para crear y calificar pruebas; su hash vive en `private.app_secrets` |
 | `ANTHROPIC_API_KEY` | Clave de la API de Claude; sin ella las pruebas con IA quedan desactivadas |
