@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { skillName, type Skill } from "@/lib/skills";
-import { getCurrentUser } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/db/server";
 import { EndorseForm } from "./endorse-form";
 
 export default function EndorsePage({ params }: PageProps<"/[locale]/avalar/[id]">) {
@@ -23,8 +23,8 @@ async function Endorse({ params }: { params: PageProps<"/[locale]/avalar/[id]">[
   const userSkillId = Number(id);
   if (!Number.isInteger(userSkillId)) notFound();
 
-  const { supabase, user } = await getCurrentUser();
-  const { data } = await supabase
+  const { db, user } = await getCurrentUser();
+  const { data } = await db
     .from("user_skills")
     .select("id, user_id, skills(name_es, name_en), profiles(username, full_name)")
     .eq("id", userSkillId)

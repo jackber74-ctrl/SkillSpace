@@ -18,13 +18,18 @@
   },
   "Auth": {
     "title": "Entra a SkillSpace",
-    "lead": "Escribe tu correo y te enviamos un enlace para entrar. No necesitas contraseña.",
+    "lead": "Escribe tu correo y te enviamos un código para entrar. No necesitas contraseña.",
     "email": "Correo electrónico",
-    "sendLink": "Enviarme el enlace",
     "sending": "Enviando…",
-    "checkEmail": "Listo. Revisa tu correo y abre el enlace para entrar.",
+    "checkEmail": "Te enviamos un código. Si no llega en un minuto, revisa el correo no deseado.",
     "invalidEmail": "Escribe un correo válido.",
-    "sendError": "No pudimos enviar el enlace. Intenta de nuevo en un momento."
+    "sendError": "No pudimos completar el paso. Intenta de nuevo en un momento.",
+    "sendCode": "Enviarme el código",
+    "resend": "Enviar otro código",
+    "code": "Código de 6 dígitos",
+    "enter": "Entrar",
+    "checking": "Comprobando…",
+    "invalidCode": "El código no es correcto o ya venció."
   },
   "Profile": {
     "title": "Mi perfil",

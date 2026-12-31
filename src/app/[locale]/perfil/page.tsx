@@ -2,7 +2,7 @@ import { Suspense, use } from "react";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
-import { getCurrentUser, type Profile } from "@/lib/supabase/server";
+import { getCurrentUser, type Profile } from "@/lib/db/server";
 import { signOut } from "../actions";
 import { ProfileForm } from "./profile-form";
 
@@ -22,11 +22,11 @@ export default function ProfilePage({ params }: PageProps<"/[locale]/perfil">) {
 }
 
 async function ProfileEditor({ locale }: { locale: string }) {
-  const { supabase, user } = await getCurrentUser();
+  const { db, user } = await getCurrentUser();
   if (!user) redirect({ href: "/login", locale });
 
   const t = await getTranslations({ locale, namespace: "Profile" });
-  const { data: profile } = await supabase
+  const { data: profile } = await db
     .from("profiles")
     .select("id, username, full_name, headline, bio, location")
     .eq("id", user!.id)

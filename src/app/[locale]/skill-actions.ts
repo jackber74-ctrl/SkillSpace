@@ -1,15 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUser } from "@/lib/db/server";
 import type { Skill } from "@/lib/skills";
 import type { FormState } from "./actions";
-
-async function requireUser() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  return { supabase, user: data.user };
-}
 
 function refresh() {
   revalidatePath("/[locale]/perfil/habilidades", "page");
@@ -18,8 +12,8 @@ function refresh() {
 export async function searchSkills(query: string): Promise<Skill[]> {
   const q = query.trim().replace(/[%_,()]/g, " ").slice(0, 60);
   if (q.length < 2) return [];
-  const supabase = await createClient();
-  const { data } = await supabase
+  const db = await createClient();
+  const { data } = await db
     .from("skills")
     .select("id, slug, name_es, name_en, status")
     .or(`name_es.ilike.%${q}%,name_en.ilike.%${q}%`)
@@ -30,10 +24,10 @@ export async function searchSkills(query: string): Promise<Skill[]> {
 }
 
 export async function addSkill(skillId: number, level: number): Promise<FormState> {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user) return { ok: false, message: "notSignedIn" };
   if (!(level >= 1 && level <= 5)) return { ok: false, message: "invalid" };
-  const { error } = await supabase
+  const { error } = await db
     .from("user_skills")
     .insert({ user_id: user.id, skill_id: skillId, declared_level: level });
   if (error?.code === "23505") return { ok: false, message: "alreadyAdded" };
@@ -46,7 +40,7 @@ export async function proposeSkill(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user) return { ok: false, message: "notSignedIn" };
   const nameEs = String(formData.get("name_es") ?? "").trim().slice(0, 80);
   const nameEn = String(formData.get("name_en") ?? "").trim().slice(0, 80) || nameEs;
@@ -62,14 +56,14 @@ export async function proposeSkill(
     .replace(/^-|-$/g, "")
     .slice(0, 80);
 
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("skills")
     .insert({ slug, area_id: areaId, name_es: nameEs, name_en: nameEn, status: "pending", proposed_by: user.id })
     .select("id")
     .single();
   if (error || !data) return { ok: false, message: "error" };
 
-  await supabase
+  await db
     .from("user_skills")
     .insert({ user_id: user.id, skill_id: data.id, declared_level: level >= 1 && level <= 5 ? level : 3 });
   refresh();
@@ -77,16 +71,16 @@ export async function proposeSkill(
 }
 
 export async function updateLevel(userSkillId: number, level: number) {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user || !(level >= 1 && level <= 5)) return;
-  await supabase.from("user_skills").update({ declared_level: level }).eq("id", userSkillId).eq("user_id", user.id);
+  await db.from("user_skills").update({ declared_level: level }).eq("id", userSkillId).eq("user_id", user.id);
   refresh();
 }
 
 export async function removeSkill(userSkillId: number) {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user) return;
-  await supabase.from("user_skills").delete().eq("id", userSkillId).eq("user_id", user.id);
+  await db.from("user_skills").delete().eq("id", userSkillId).eq("user_id", user.id);
   refresh();
 }
 
@@ -94,7 +88,7 @@ export async function addEvidence(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user) return { ok: false, message: "notSignedIn" };
   const userSkillId = Number(formData.get("user_skill_id"));
   const url = String(formData.get("url") ?? "").trim().slice(0, 500);
@@ -103,7 +97,7 @@ export async function addEvidence(
   if (!/^https?:\/\/\S+\.\S+/.test(url)) return { ok: false, message: "invalidUrl" };
   if (title.length < 2) return { ok: false, message: "invalid" };
 
-  const { error } = await supabase
+  const { error } = await db
     .from("evidences")
     .insert({ user_skill_id: userSkillId, user_id: user.id, url, title, description });
   if (error) return { ok: false, message: "error" };
@@ -112,9 +106,9 @@ export async function addEvidence(
 }
 
 export async function removeEvidence(evidenceId: number) {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user) return;
-  await supabase.from("evidences").delete().eq("id", evidenceId).eq("user_id", user.id);
+  await db.from("evidences").delete().eq("id", evidenceId).eq("user_id", user.id);
   refresh();
 }
 
@@ -122,7 +116,7 @@ export async function endorse(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user) return { ok: false, message: "notSignedIn" };
   const userSkillId = Number(formData.get("user_skill_id"));
   const level = Number(formData.get("level"));
@@ -130,7 +124,7 @@ export async function endorse(
   const comment = String(formData.get("comment") ?? "").trim().slice(0, 500) || null;
   if (!(level >= 1 && level <= 5) || !relationship) return { ok: false, message: "invalid" };
 
-  const { error } = await supabase
+  const { error } = await db
     .from("endorsements")
     .insert({ user_skill_id: userSkillId, endorser_id: user.id, level, relationship, comment });
   if (error?.code === "23505") return { ok: false, message: "alreadyEndorsed" };
@@ -141,8 +135,8 @@ export async function endorse(
 }
 
 export async function reviewSkill(skillId: number, status: "approved" | "rejected") {
-  const { supabase, user } = await requireUser();
+  const { db, user } = await getCurrentUser();
   if (!user) return;
-  await supabase.from("skills").update({ status }).eq("id", skillId);
+  await db.from("skills").update({ status }).eq("id", skillId);
   revalidatePath("/[locale]/admin", "page");
 }

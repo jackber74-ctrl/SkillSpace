@@ -1,7 +1,7 @@
 import { Suspense, use } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { getCurrentUser } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/db/server";
 import { ReviewButtons } from "./review-buttons";
 
 export default function AdminPage({ params }: PageProps<"/[locale]/admin">) {
@@ -17,17 +17,17 @@ export default function AdminPage({ params }: PageProps<"/[locale]/admin">) {
 }
 
 async function Admin({ locale }: { locale: string }) {
-  const { supabase, user } = await getCurrentUser();
+  const { db, user } = await getCurrentUser();
   if (!user) notFound();
-  const { data: me } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single();
+  const { data: me } = await db.from("profiles").select("is_admin").eq("id", user.id).single();
   if (!me?.is_admin) notFound();
 
   const t = await getTranslations({ locale, namespace: "Admin" });
   const [{ data: pending }, { count: people }, { count: skills }, { count: endorsements }] = await Promise.all([
-    supabase.from("skills").select("id, name_es, name_en, created_at, skill_areas(name_es, name_en)").eq("status", "pending").order("created_at"),
-    supabase.from("profiles").select("id", { count: "exact", head: true }),
-    supabase.from("user_skills").select("id", { count: "exact", head: true }),
-    supabase.from("endorsements").select("id", { count: "exact", head: true }),
+    db.from("skills").select("id, name_es, name_en, created_at, skill_areas(name_es, name_en)").eq("status", "pending").order("created_at"),
+    db.from("profiles").select("id", { count: "exact", head: true }),
+    db.from("user_skills").select("id", { count: "exact", head: true }),
+    db.from("endorsements").select("id", { count: "exact", head: true }),
   ]);
 
   return (
