@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Link, redirect } from "@/i18n/navigation";
 import { aiEnabled } from "@/lib/ai";
 import { skillName, type Skill } from "@/lib/skills";
-import { getCurrentUser } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/db/server";
 import { AnswerForm, StartTestForm } from "./test-forms";
 
 export default function TestPage({ params }: PageProps<"/[locale]/perfil/habilidades/[id]/prueba">) {
@@ -24,10 +24,10 @@ async function Test({ params }: { params: PageProps<"/[locale]/perfil/habilidade
   const userSkillId = Number(id);
   if (!Number.isInteger(userSkillId)) notFound();
 
-  const { supabase, user } = await getCurrentUser();
+  const { db, user } = await getCurrentUser();
   if (!user) redirect({ href: `/login?next=/perfil/habilidades/${userSkillId}/prueba`, locale });
 
-  const { data: us } = await supabase
+  const { data: us } = await db
     .from("user_skills")
     .select("id, skills(name_es, name_en)")
     .eq("id", userSkillId)
@@ -35,7 +35,7 @@ async function Test({ params }: { params: PageProps<"/[locale]/perfil/habilidade
     .maybeSingle();
   if (!us) notFound();
 
-  const { data: tests } = await supabase
+  const { data: tests } = await db
     .from("skill_tests")
     .select("id, task, status, score, level, feedback, created_at")
     .eq("user_skill_id", userSkillId)

@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SkillScore } from "@/components/skill-badge";
 import { Link } from "@/i18n/navigation";
 import { skillName, type UserSkill } from "@/lib/skills";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/db/server";
 
 const input =
   "rounded-lg border border-zinc-300 px-3 py-2 text-base dark:border-zinc-700 dark:bg-zinc-900";
@@ -37,8 +37,8 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
 
   let rows: Row[] = [];
   if (q.length >= 2) {
-    const supabase = await createClient();
-    const { data: skills } = await supabase
+    const db = await createClient();
+    const { data: skills } = await db
       .from("skills")
       .select("id")
       .eq("status", "approved")
@@ -46,7 +46,7 @@ async function Results({ locale, searchParams }: { locale: string; searchParams:
       .limit(50);
     const ids = (skills ?? []).map((s) => s.id);
     if (ids.length) {
-      const { data } = await supabase
+      const { data } = await db
         .from("user_skills")
         .select("id, user_id, declared_level, confidence, verified_level, skills(id, slug, name_es, name_en), evidences(id), endorsements(id), profiles!inner(username, full_name, headline, location)")
         .in("skill_id", ids)

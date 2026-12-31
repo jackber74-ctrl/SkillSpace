@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { redirect } from "@/i18n/navigation";
 import { USER_SKILL_SELECT, type UserSkill } from "@/lib/skills";
-import { getCurrentUser } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/db/server";
 import { aiEnabled } from "@/lib/ai";
 import { AddSkill } from "./add-skill";
 import { SkillCard } from "./skill-card";
@@ -28,15 +28,15 @@ export default function MySkillsPage({ params }: PageProps<"/[locale]/perfil/hab
 }
 
 async function MySkills({ locale }: { locale: string }) {
-  const { supabase, user } = await getCurrentUser();
+  const { db, user } = await getCurrentUser();
   if (!user) redirect({ href: "/login?next=/perfil/habilidades", locale });
 
   const h = await headers();
   const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("x-forwarded-host") ?? h.get("host")}`;
 
   const [{ data: skills }, { data: areas }] = await Promise.all([
-    supabase.from("user_skills").select(USER_SKILL_SELECT).eq("user_id", user!.id).order("confidence", { ascending: false }),
-    supabase.from("skill_areas").select("id, name_es, name_en").order("id"),
+    db.from("user_skills").select(USER_SKILL_SELECT).eq("user_id", user!.id).order("confidence", { ascending: false }),
+    db.from("skill_areas").select("id, name_es, name_en").order("id"),
   ]);
 
   const list = (skills ?? []) as unknown as UserSkill[];

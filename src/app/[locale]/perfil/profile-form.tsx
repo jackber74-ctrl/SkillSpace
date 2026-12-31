@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import type { Profile } from "@/lib/supabase/server";
+import type { Profile } from "@/lib/db/server";
 import { updateProfile } from "../actions";
 
 const input =

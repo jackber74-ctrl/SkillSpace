@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SkillScore } from "@/components/skill-badge";
 import { Link } from "@/i18n/navigation";
 import { skillName, USER_SKILL_SELECT, type UserSkill } from "@/lib/skills";
-import { createClient, type Profile } from "@/lib/supabase/server";
+import { createClient, type Profile } from "@/lib/db/server";
 
 export default function PublicProfilePage({ params }: PageProps<"/[locale]/u/[username]">) {
   return (
@@ -23,15 +23,15 @@ async function PublicProfile({ params }: { params: PageProps<"/[locale]/u/[usern
   const ts = await getTranslations({ locale, namespace: "Skills" });
   const te = await getTranslations({ locale, namespace: "Endorse" });
 
-  const supabase = await createClient();
-  const { data: profile } = await supabase
+  const db = await createClient();
+  const { data: profile } = await db
     .from("profiles")
     .select("id, username, full_name, headline, bio, location")
     .eq("username", username.toLowerCase())
     .maybeSingle<Profile>();
   if (!profile) notFound();
 
-  const { data } = await supabase
+  const { data } = await db
     .from("user_skills")
     .select(USER_SKILL_SELECT)
     .eq("user_id", profile.id)

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { aiEnabled, generateTest, gradeAnswer } from "@/lib/ai";
 import { skillName, type Skill } from "@/lib/skills";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUser } from "@/lib/db/server";
 import type { FormState } from "./actions";
 
 const token = () => process.env.SKILLSPACE_GRADER_TOKEN ?? "";
@@ -15,15 +15,14 @@ export async function startTest(
   if (!aiEnabled()) return { ok: false, message: "disabled" };
   const userSkillId = Number(formData.get("user_skill_id"));
   const locale = String(formData.get("locale") ?? "es") === "en" ? "en" : "es";
-  const supabase = await createClient();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return { ok: false, message: "notSignedIn" };
+  const { db, user } = await getCurrentUser();
+  if (!user) return { ok: false, message: "notSignedIn" };
 
-  const { data: us } = await supabase
+  const { data: us } = await db
     .from("user_skills")
     .select("id, declared_level, skills(name_es, name_en)")
     .eq("id", userSkillId)
-    .eq("user_id", auth.user.id)
+    .eq("user_id", user.id)
     .maybeSingle();
   if (!us) return { ok: false, message: "notFound" };
 
@@ -34,7 +33,7 @@ export async function startTest(
     return { ok: false, message: "aiError" };
   }
 
-  const { error } = await supabase.rpc("start_skill_test", {
+  const { error } = await db.rpc("start_skill_test", {
     p_token: token(),
     p_user_skill_id: userSkillId,
     p_locale: locale,
@@ -56,8 +55,8 @@ export async function submitTest(
   const answer = String(formData.get("answer") ?? "").trim().slice(0, 8000);
   if (answer.length < 40) return { ok: false, message: "tooShort" };
 
-  const supabase = await createClient();
-  const { data: test } = await supabase
+  const db = await createClient();
+  const { data: test } = await db
     .from("skill_tests")
     .select("id, task, rubric, locale, status, user_skills(skills(name_en))")
     .eq("id", testId)
@@ -72,7 +71,7 @@ export async function submitTest(
     return { ok: false, message: "aiError" };
   }
 
-  const { error } = await supabase.rpc("grade_skill_test", {
+  const { error } = await db.rpc("grade_skill_test", {
     p_token: token(),
     p_test_id: testId,
     p_answer: answer,

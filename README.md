@@ -6,7 +6,7 @@ Red para validar, consolidar, calificar y compartir habilidades reales.
 
 - Next.js (App Router) + TypeScript + Tailwind CSS
 - next-intl: español (`/es`, por defecto) e inglés (`/en`)
-- Supabase: base de datos con RLS y autenticación por enlace al correo (`supabase/migrations/`)
+- Neon: Postgres con RLS a través de la Data API (`neon/`) y cuentas con Neon Auth (código de 6 dígitos al correo)
 - Vercel: hosting; cada push a `main` publica en producción
 - API de Claude (`claude-opus-5-5`): genera y califica las pruebas prácticas
 
@@ -14,8 +14,9 @@ Red para validar, consolidar, calificar y compartir habilidades reales.
 
 | Variable | Para qué |
 | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave pública de Supabase |
+| `SKILLSPACE_AUTH_URL` | Dirección de Neon Auth. Si falta, se usa `NEON_AUTH_BASE_URL`, que pone la integración de Vercel |
+| `SKILLSPACE_DATA_API_URL` | Dirección de la Data API de Neon. Si falta, se usa `NEON_DATA_API_URL` |
+| `NEON_AUTH_COOKIE_SECRET` | Texto aleatorio de 32 caracteres o más que firma las cookies |
 | `SKILLSPACE_GRADER_TOKEN` | Token del servidor para crear y calificar pruebas; su hash vive en `private.app_secrets` |
 | `ANTHROPIC_API_KEY` | Clave de la API de Claude; sin ella las pruebas con IA quedan desactivadas |
 
@@ -25,7 +26,14 @@ Red para validar, consolidar, calificar y compartir habilidades reales.
 
 ## Administración
 
-Para volver admin a alguien: `update public.profiles set is_admin = true where username = '...';` desde el SQL Editor. El panel está en `/es/admin`.
+Para volver admin a alguien: `update public.profiles set is_admin = true where username = '...';` desde el SQL Editor de Neon. El panel está en `/es/admin`.
+
+## Base de datos
+
+1. Crear la base en [Neon desde Vercel](https://vercel.com/marketplace/neon) con **Auth** encendido y activar la Data API con Neon Auth como proveedor.
+2. Aplicar `neon/001_esquema.sql` y `neon/002_catalogo.sql`.
+3. Guardar el hash del token de pruebas: `insert into private.app_secrets values ('grader', encode(sha256('TOKEN'), 'hex'));` con el mismo valor de `SKILLSPACE_GRADER_TOKEN`.
+4. `neon/pruebas/permisos.sql` comprueba los permisos y deshace todo al terminar.
 
 ## Desarrollo
 
