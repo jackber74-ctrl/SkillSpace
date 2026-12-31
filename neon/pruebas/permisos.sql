@@ -11,6 +11,8 @@ insert into neon_auth."user" select * from jsonb_populate_recordset(null::neon_a
   select jsonb_agg(jsonb_build_object('id', i, 'name', 'Prueba', 'email', i || '@example.com', 'emailVerified', true, 'createdAt', now(), 'updatedAt', now()))
   from unnest(array['00000000-0000-4000-8000-00000000000a','00000000-0000-4000-8000-00000000000b']) i));
 insert into private.app_secrets values ('grader', encode(sha256('prueba'), 'hex')) on conflict (name) do update set sha256 = excluded.sha256;
+insert into neon_auth.account (id, "accountId", "providerId", "userId", password, "createdAt", "updatedAt")
+  select gen_random_uuid(), 'x', p, '00000000-0000-4000-8000-00000000000a', 'x', now(), now() from unnest(array['credential','google']) p;
 
 set local role authenticated;
 select pg_temp.soy('00000000-0000-4000-8000-00000000000a');
@@ -37,6 +39,9 @@ select pg_temp.ok(confidence = 35, 'el aval de otra persona suma 10') from publi
 with x as (update public.profiles set bio = 'x' where id = '00000000-0000-4000-8000-00000000000a' returning 1) select pg_temp.ok(count(*) = 0, 'no edita perfiles ajenos') from x;
 select pg_temp.ok(count(*) = 0, 'no ve pruebas ajenas') from public.skill_tests;
 with x as (update public.skills set status = 'rejected' returning 1) select pg_temp.ok(count(*) = 0, 'no modera el catálogo') from x;
+
+reset role;
+select pg_temp.ok(array_agg("providerId") = '{google}', 'al entrar se borra una contraseña puesta por otra persona') from neon_auth.account where "userId" = '00000000-0000-4000-8000-00000000000a';
 
 set local role anonymous;
 select pg_temp.soy(null);

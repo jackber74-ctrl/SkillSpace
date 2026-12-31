@@ -36,6 +36,26 @@ create policy "people create their own profile"
   to authenticated
   with check ((select auth.uid()) = id);
 
+-- Solo se entra con código al correo. Si alguien registró antes una contraseña con el correo de otra
+-- persona, se borra cuando la dueña del correo entra por primera vez, para que esa contraseña no sirva.
+create function public.drop_password()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from neon_auth.account where "userId" = new.id and "providerId" = 'credential';
+  return null;
+end;
+$$;
+
+revoke execute on function public.drop_password() from public, anonymous, authenticated;
+
+create trigger profiles_drop_password
+  after insert on public.profiles
+  for each row execute function public.drop_password();
+
 -- Mantiene updated_at al día.
 create function public.touch_updated_at()
 returns trigger
